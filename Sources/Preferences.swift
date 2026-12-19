@@ -25,15 +25,18 @@ struct Preferences: View {
             }.padding(20).surface()
             SectionTitle("Transcription").padding(.top, 14)
             VStack(spacing: 15) {
-                Toggle("Write numbers as digits", isOn: $engine.style.digits)
+                option("Write numbers as digits", $engine.style.digits)
                 Divider()
-                Toggle("Keep filler words", isOn: $engine.style.fillers)
+                option("Keep filler words", $engine.style.fillers)
                 Divider()
-                Toggle("Keep repeated words", isOn: $engine.style.repeats)
+                option("Keep repeated words", $engine.style.repeats)
             }.toggleStyle(.switch).padding(20).surface()
             Text("Rumble 2 Flash · 8-bit · Automatic language detection").foregroundStyle(Color.muted)
             Label("Wispr saves text and statistics locally. Audio is never saved.", systemImage: "lock")
                 .foregroundStyle(Color.muted).font(.system(size: 12))
         }
+    }
+    private func option(_ title: String, _ enabled: Binding<Bool>) -> some View {
+        HStack { Text(title); Spacer(); Toggle(title, isOn: enabled).labelsHidden() }
     }
 }
