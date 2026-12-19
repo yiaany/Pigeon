@@ -37,6 +37,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.yiaany.Wispr
+        INFOPLIST_KEY_CFBundleIconFile: Wispr.icns
         INFOPLIST_KEY_NSMicrophoneUsageDescription: Wispr uses your microphone to transcribe speech on this Mac.
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         ENABLE_HARDENED_RUNTIME: YES
