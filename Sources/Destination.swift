@@ -3,7 +3,7 @@ import ApplicationServices
 
 @MainActor struct Destination {
     let app: String
-    private let pid: pid_t
+    let pid: pid_t
     private let field: AXUIElement?
     private let window: AXUIElement?
 
