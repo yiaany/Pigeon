@@ -15,7 +15,8 @@ private final class PasteReceipt: NSObject, NSPasteboardItemDataProvider {
 @MainActor enum Insertion {
     static func send(_ text: String, to destination: Destination) async -> Bool {
         guard !text.isEmpty, destination.unchanged else { return false }
-        if destination.insertDirectly(text) { return true }
+        // Web editors can acknowledge AXSelectedText without editing their document.
+        // Use one targeted paste so the editor receives its normal input events.
         guard let down = CGEvent(keyboardEventSource: nil, virtualKey: 9, keyDown: true),
               let up = CGEvent(keyboardEventSource: nil, virtualKey: 9, keyDown: false) else { return false }
         down.flags = .maskCommand; up.flags = .maskCommand

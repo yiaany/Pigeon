@@ -51,11 +51,4 @@ import ApplicationServices
         }.suffix(10).map(String.init)
     }
 
-    func insertDirectly(_ text: String) -> Bool {
-        guard let field, unchanged else { return false }
-        var writable = DarwinBoolean(false)
-        let key = kAXSelectedTextAttribute as CFString
-        guard AXUIElementIsAttributeSettable(field, key, &writable) == .success, writable.boolValue else { return false }
-        return AXUIElementSetAttributeValue(field, key, text as CFString) == .success
-    }
 }
