@@ -244,7 +244,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wispr.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_KEY_CFBundleIconFile = Wispr.icns;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wispr uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -414,7 +414,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wispr.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_KEY_CFBundleIconFile = Wispr.icns;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wispr uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
