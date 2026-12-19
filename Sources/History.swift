@@ -64,6 +64,7 @@ struct Totals: FetchableRecord, Decodable {
     func add(_ term: Term) { write { try term.save($0) } }
     func remove(_ term: Term) { write { _ = try term.delete($0) } }
 
+    func settle() async { await reload?.value }
     func refresh(limit: Int = 75) {
         guard let queue else { return }
         reload?.cancel()

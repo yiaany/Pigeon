@@ -10,11 +10,22 @@ import AVFoundation
     let buffer = try #require(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
     try file.read(into: buffer)
     let pcm = Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength)))
+    let (stream, sink) = AsyncStream<[Float]>.makeStream()
+    for i in stride(from: 0, to: pcm.count, by: 1024) { sink.yield(Array(pcm[i..<min(i + 1024, pcm.count)])) }
+    sink.finish()
+    let (segments, output) = AsyncStream<[Float]>.makeStream()
+    let duration = try await AudioFeed(samples: stream, rate: 16000).consume(detector: files.detectorURL,
+        meter: { _ in }, segment: { output.yield($0) })
+    output.finish()
+    var voiced = [Float]()
+    for await chunk in segments { voiced += chunk }
+    #expect(duration > 1)
+    try #require(voiced.count > 16000)
     let recognizer = SpeechEngine()
     try await recognizer.prepare(files)
     for prompt in [DictationStyle().tokens, DictationStyle(digits: false, fillers: true, repeats: true).tokens] {
         let start = ContinuousClock.now
-        let result = try await recognizer.decode(pcm, prompt: prompt)
+        let result = try await recognizer.decode(voiced, prompt: prompt)
         print("Synthetic speech: \(start.duration(to: .now)) \(result)")
         #expect(result.lowercased().contains("friday"))
     }
