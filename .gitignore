@@ -1,0 +1,9 @@
+.build/
+build/
+DerivedData/
+xcuserdata/
+.DS_Store
+*.safetensors
+*.mlmodelc/
+*.xcuserstate
+.impeccable/review/
