@@ -89,10 +89,12 @@ struct RecordingBar: View {
             case .idle: EmptyView()
             case .listening:
                 circle("xmark", "Cancel", false, state.cancel)
-                Wave(levels: state.levels).rotationEffect(.degrees(side ? 90 : 0))
-                    .frame(width: side ? 30 : 104, height: side ? 104 : 30)
-                    .onTapGesture { state.vertical.toggle(); state.show(.listening) }
-                    .help("Switch recording bar position")
+                Button { state.vertical.toggle(); state.show(.listening) } label: {
+                    Wave(levels: state.levels).rotationEffect(.degrees(side ? 90 : 0))
+                        .frame(width: side ? 30 : 104, height: side ? 104 : 30)
+                        .contentShape(Rectangle())
+                }.accessibilityLabel(side ? "Move recording bar to bottom" : "Move recording bar to right edge")
+                    .help(side ? "Move to bottom" : "Move to right edge")
                 circle("checkmark", "Finish", true, state.finish)
             case .processing:
                 ProgressView().controlSize(.small)
@@ -100,8 +102,10 @@ struct RecordingBar: View {
                 circle("xmark", "Cancel", false, state.cancel)
             case .cancelled:
                 Text("Transcript cancelled")
-                Button("Undo", action: state.undo).padding(.horizontal, 12).frame(height: 32)
-                    .background(.white.opacity(0.14), in: Capsule())
+                Button(action: state.undo) {
+                    Text("Undo").padding(.horizontal, 12).frame(height: 32)
+                        .background(.white.opacity(0.14), in: Capsule()).contentShape(Capsule())
+                }
                 circle("xmark", "Dismiss", false, state.dismiss)
             case .notice(let message):
                 Text(message).lineLimit(2)
