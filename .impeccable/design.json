@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T12:15:10Z",
+  "title": "Design System: Wispr",
+  "extensions": {
+    "colorMeta": {
+      "honey": {"role":"primary","displayName":"Honey","tonalRamp":["oklch(15% .03 74)","oklch(26% .05 74)","oklch(38% .08 74)","oklch(49% .10 74)","oklch(61% .12 74)","oklch(72% .14 74)","oklch(84% .13 74)","oklch(95% .04 74)"]},
+      "action-ink": {"role":"neutral","displayName":"Action ink","tonalRamp":["#111111","#242424","#424242","#606060","#838383","#A4A4A4","#CACACA","#EEEEEE"]},
+      "rail": {"role":"neutral","displayName":"Window rail","tonalRamp":["#0C0C0B","#232322","#42413E","#605F5C","#838280","#A6A5A1","#CDCCC8","#F2F1ED"]},
+      "paper": {"role":"neutral","displayName":"Transcript paper","tonalRamp":["#10100F","#252524","#42413F","#62615F","#838280","#A6A5A3","#CECDCA","#F1F0ED"]},
+      "inset": {"role":"neutral","displayName":"Inset surface","tonalRamp":["#0D0D0C","#242423","#42413F","#62615D","#83827E","#A7A6A2","#CECDC9","#F2F1ED"]},
+      "ink": {"role":"neutral","displayName":"Transcript ink","tonalRamp":["#0E0D0B","#272520","#45423D","#65615B","#87847D","#AAA79F","#CFCDC5","#F2F1ED"]},
+      "muted": {"role":"neutral","displayName":"Metadata","tonalRamp":["#0D0C0B","#262522","#44423F","#65635F","#87847E","#A9A7A1","#CECCC6","#F2F1EE"]},
+      "line": {"role":"neutral","displayName":"Inside edge","tonalRamp":["#0C0C0B","#252522","#434340","#63625E","#85847F","#A8A6A0","#CECCC6","#F2F1EE"]},
+      "highlight": {"role":"primary","displayName":"Amber ink","tonalRamp":["oklch(15% .03 67)","oklch(26% .05 67)","oklch(38% .08 67)","oklch(49% .11 67)","oklch(61% .13 67)","oklch(72% .15 67)","oklch(84% .11 67)","oklch(95% .04 67)"]},
+      "mint-ink": {"role":"secondary","displayName":"Ready mint","tonalRamp":["oklch(15% .02 162)","oklch(26% .04 162)","oklch(38% .06 162)","oklch(49% .09 162)","oklch(61% .11 162)","oklch(72% .12 162)","oklch(84% .09 162)","oklch(95% .03 162)"]},
+      "recording": {"role":"neutral","displayName":"Recording black","tonalRamp":["#0B0B0B","#242424","#424242","#606060","#838383","#A4A4A4","#CACACA","#EEEEEE"]},
+      "signal": {"role":"neutral","displayName":"Signal white","tonalRamp":["#0B0B0B","#242424","#424242","#606060","#838383","#A4A4A4","#CACACA","#EEEEEE"]}
+    },
+    "typographyMeta": {
+      "metric": {"displayName":"Totals","purpose":"Use monospaced digits for changing values."},
+      "key": {"displayName":"Shortcut","purpose":"Rounded key labels only."}
+    },
+    "shadows": [{"name":"keycap","value":"0 1px 0.5px rgb(0 0 0 / 12%)","purpose":"Lift the key just above its inset."}],
+    "motion": [
+      {"name":"keyboard","value":"0ms","purpose":"Show the panel and respond to commands immediately."},
+      {"name":"press","value":"120ms ease-out","purpose":"Dim the button and scale unless Reduce Motion is on."},
+      {"name":"spectrum","value":"spring(duration: 0.16, bounce: 0)","purpose":"Follow measured heights together. With Reduce Motion, change opacity immediately."},
+      {"name":"setup-ribbon","value":"250ms ease-out","purpose":"Fade in once. Skip vertical scaling under Reduce Motion."}
+    ],
+    "breakpoints": [{"name":"minimum-window-width","value":"910pt"}]
+  },
+  "components": [
+    {
+      "name":"Primary action","kind":"button","refersTo":"button-primary","description":"Dictionary action with a leading symbol.",
+      "html":"<button class='ds-add'><svg width='13' height='13' viewBox='0 0 16 16' aria-hidden='true'><path d='M8 2v12M2 8h12' stroke='currentColor' stroke-width='1.6' stroke-linecap='round'/></svg>Add word</button>",
+      "css":".ds-add{display:inline-flex;align-items:center;gap:6px;background:#ffbc59;color:#1a1a1a;font:600 13px system-ui;height:37px;padding:0 17px;border:none;border-radius:10px;transition:opacity 120ms ease-out,transform 120ms ease-out}.ds-add:focus-visible{outline:2px solid Highlight;outline-offset:2px}.ds-add:active{opacity:.76;transform:scale(.97)}.ds-add:disabled{opacity:.6}@media(prefers-reduced-motion:reduce){.ds-add:active{transform:none}}"
+    },
+    {
+      "name":"Icon action","kind":"button","refersTo":"button-icon","description":"Compact action beside a transcript.",
+      "html":"<button class='ds-copy' aria-label='Copy transcript' title='Copy transcript'><svg width='14' height='16' viewBox='0 0 14 16' fill='none' stroke='currentColor' aria-hidden='true'><rect x='1' y='5' width='9' height='10' rx='2'/><path d='M4 5V3q0-2 2-2h5q2 0 2 2v7q0 2-2 2h-1'/></svg></button>",
+      "css":".ds-copy{display:grid;place-items:center;width:28px;height:28px;border:none;border-radius:7px;color-scheme:light dark;color:light-dark(#65635f,#b5b3ad);background:transparent}.ds-copy:hover{color:light-dark(#211f1c,#f8f7f3);background:color-mix(in srgb,currentColor 9%,transparent)}.ds-copy:focus-visible{outline:2px solid Highlight}.ds-copy:active{opacity:.76}"
+    },
+    {
+      "name":"Rail item","kind":"nav","refersTo":"navigation","description":"Selection uses weight and a subtle wash.",
+      "html":"<button class='ds-nav' aria-current='page'><svg width='19' height='16' viewBox='0 0 20 16' fill='none' stroke='currentColor' stroke-linejoin='round' aria-hidden='true'><path d='M2 8 10 1l8 7M4 6v9h4v-5h4v5h4V6'/></svg>Home</button>",
+      "css":".ds-nav{display:flex;align-items:center;gap:10px;padding:0 12px;width:158px;height:36px;border:0;border-radius:9px;color-scheme:light dark;color:light-dark(#211f1c,#f8f7f3);font:13px system-ui;background:transparent}.ds-nav:hover{background:color-mix(in srgb,currentColor 5.5%,transparent)}.ds-nav[aria-current]{background:color-mix(in srgb,currentColor 9.5%,transparent);font-weight:600}.ds-nav:focus-visible{outline:2px solid Highlight}.ds-nav:active{opacity:.76}"
+    },
+    {
+      "name":"Transcript search","kind":"input","refersTo":"search","description":"Plain field inside the history inset.",
+      "html":"<label class='ds-search'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' aria-hidden='true'><circle cx='6.5' cy='6.5' r='5'/><path d='m10 10 5 5'/></svg><input type='search' aria-label='Search transcripts' placeholder='Search transcripts'></label>",
+      "css":".ds-search{display:flex;gap:8px;align-items:center;padding:0 12px;height:40px;border-radius:15px;color-scheme:light dark;background:light-dark(#f4f3ef,#242423);color:light-dark(#65635f,#b5b3ad);box-shadow:inset 0 0 0 .8px light-dark(#e5e3dd,#343432)}.ds-search input{font:13px system-ui;background:none;border:0;min-width:0;flex:1;color:light-dark(#211f1c,#f8f7f3)}.ds-search input:focus-visible{outline:2px solid Highlight}"
+    },
+    {
+      "name":"Guide inset","kind":"card","refersTo":"surface","description":"A compact group on the right of Home.",
+      "html":"<section class='ds-guide'><strong>How to dictate</strong><span>Hold to talk. Release to insert your text.</span></section>",
+      "css":".ds-guide{display:grid;gap:17px;width:158px;padding:20px;border-radius:15px;font:13px/1.45 system-ui;color-scheme:light dark;background:light-dark(#f4f3ef,#242423);color:light-dark(#211f1c,#f8f7f3);box-shadow:inset 0 0 0 .8px light-dark(#e5e3dd,#343432)}.ds-guide strong{font:600 15px system-ui}"
+    },
+    {
+      "name":"Shortcut key","kind":"custom","refersTo":"keycap","description":"A physical key reference, not a clickable control.",
+      "html":"<kbd class='ds-key'>fn</kbd>",
+      "css":".ds-key{display:inline-grid;place-items:center;min-width:13px;min-height:24px;padding:0 8px;border-radius:6px;font:500 13px ui-rounded,system-ui;color-scheme:light dark;color:light-dark(#211f1c,#f8f7f3);background:light-dark(#fdfcf9,#191918);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 17%,transparent),0 1px .5px #0000001f}"
+    },
+    {
+      "name":"Recording bar","kind":"custom","refersTo":"recording-bar","description":"Still sample of 13 microphone bands between Cancel and Finish. The native panel reads live levels.",
+      "html":"<div class='ds-bar'><button aria-label='Cancel'><svg width='16' height='16' viewBox='0 0 16 16'><path d='M3 3l10 10M13 3 3 13'/></svg></button><button aria-label='Move recording bar to right edge'><svg width='104' height='30' viewBox='0 0 104 30'><path stroke-width='4' d='M4 13v4M12 11v8M20 5v20M28 10v10M36 12v6M44 8v14M52 4v22M60 6v18M68 11v8M76 12v6M84 12v6M92 13v4M100 14v2'/></svg></button><button aria-label='Finish'><svg width='16' height='16' viewBox='0 0 16 16'><path d='m2 8 5 5 7-11'/></svg></button></div>",
+      "css":".ds-bar{display:flex;align-items:center;justify-content:center;gap:11px;width:206px;height:54px;background:black;border-radius:27px;box-shadow:inset 0 0 0 1px #ffffff30}.ds-bar button{display:grid;place-items:center;border:0;padding:0;background:transparent;color:white}.ds-bar button:first-child,.ds-bar button:last-child{width:34px;height:34px;border-radius:50%;background:#4a4a4a}.ds-bar button:last-child{background:white;color:black}.ds-bar svg{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}.ds-bar button:focus-visible{outline:2px solid Highlight;outline-offset:2px}.ds-bar button:active{opacity:.76}"
+    }
+  ],
+  "narrative": {
+    "northStar":"The Dictation Desk",
+    "overview":"Transcripts read like notes on warm paper. Dates and app names sit in the margins so the words line up, even when a sentence switches languages.\n\nWhile you speak, a small black meter floats over the active app without taking focus. Its white strokes show what the microphone hears.",
+    "keyCharacteristics":["Warm graphite and ivory surfaces","Amber actions and native SF Symbols","A white spectrum on black"],
+    "rules":[{"name":"The Amber Rule","body":"Use honey for filled actions and progress. Use adaptive highlight for text, the mark and the setup ribbon.","section":"colors"}],
+    "dos":["Do keep the insertion target focused during dictation.","Do let transcript rows grow with their text."],
+    "donts":["Don't animate keyboard commands or stagger microphone updates.","Don't substitute the setup illustration for live audio data."]
+  }
+}
