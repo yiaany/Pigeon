@@ -4,7 +4,7 @@ import Observation
 
 @MainActor @Observable final class Dictation {
     enum ModelState: Equatable { case missing, downloading(Double), warming, ready, failed(String) }
-    let history = History()
+    let history: History
     let overlay = Overlay()
     let hotkey = Hotkey()
     private let engine = SpeechEngine()
@@ -30,7 +30,8 @@ import Observation
             defaults.set(style.repeats, forKey: "repeats")
         }
     }
-    init() {
+    init(history: History = History()) {
+        self.history = history
         let defaults = UserDefaults.standard
         shortcut = Shortcut(rawValue: defaults.string(forKey: "shortcut") ?? "") ?? .fn
         style = .init(digits: !defaults.bool(forKey: "spellNumbers"), fillers: defaults.bool(forKey: "fillers"), repeats: defaults.bool(forKey: "repeats"))

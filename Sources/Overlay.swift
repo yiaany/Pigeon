@@ -79,7 +79,7 @@ struct PressStyle: ButtonStyle {
     }
 }
 
-private struct RecordingBar: View {
+struct RecordingBar: View {
     let state: Overlay
     var body: some View {
         let side = state.vertical && state.mode == .listening
