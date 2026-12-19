@@ -1,0 +1,66 @@
+name: Wispr
+options:
+  deploymentTarget:
+    macOS: '15.0'
+  createIntermediateGroups: true
+packages:
+  mlx-audio-swift:
+    url: https://github.com/TypeWhisper/mlx-audio-swift.git
+    revision: 4cd7b792e9d0ab6d8af30119b4de16b303f67334
+  mlx-swift:
+    url: https://github.com/ml-explore/mlx-swift.git
+    minorVersion: 0.31.6
+  GRDB:
+    url: https://github.com/groue/GRDB.swift.git
+    from: 7.5.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle.git
+    from: 2.8.0
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: '6.0'
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: '-'
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    DEAD_CODE_STRIPPING: YES
+targets:
+  Wispr:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        type: syncedFolder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.yiaany.Wispr
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Wispr uses your microphone to transcribe speech on this Mac.
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: Wispr.entitlements
+    dependencies:
+      - package: mlx-audio-swift
+        product: MLXAudioSTT
+      - package: mlx-swift
+        product: MLX
+      - package: GRDB
+      - package: Sparkle
+  WisprTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+        type: syncedFolder
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.yiaany.WisprTests
+    dependencies:
+      - target: Wispr
+schemes:
+  Wispr:
+    build:
+      targets:
+        Wispr: all
+    test:
+      targets: [WisprTests]
