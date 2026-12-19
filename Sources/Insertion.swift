@@ -19,7 +19,12 @@ private final class PasteReceipt: NSObject, NSPasteboardItemDataProvider {
         guard let down = CGEvent(keyboardEventSource: nil, virtualKey: 9, keyDown: true),
               let up = CGEvent(keyboardEventSource: nil, virtualKey: 9, keyDown: false) else { return false }
         down.flags = .maskCommand; up.flags = .maskCommand
-        let board = NSPasteboard.general
+        return await paste(text, board: .general, focused: { destination.unchanged }) {
+            down.postToPid(destination.pid); up.postToPid(destination.pid)
+        }
+    }
+
+    static func paste(_ text: String, board: NSPasteboard, focused: () -> Bool, inject: () -> Void) async -> Bool {
         let savedCount = board.changeCount
         var saved = [NSPasteboardItem]()
         for item in board.pasteboardItems ?? [] {
@@ -32,7 +37,7 @@ private final class PasteReceipt: NSObject, NSPasteboardItemDataProvider {
         }
         let receipt = PasteReceipt(text)
         let item = NSPasteboardItem()
-        guard item.setDataProvider(receipt, forTypes: [.string]), destination.unchanged,
+        guard item.setDataProvider(receipt, forTypes: [.string]), focused(),
               board.changeCount == savedCount else { return false }
         board.clearContents()
         let published = board.writeObjects([item])
@@ -43,13 +48,13 @@ private final class PasteReceipt: NSObject, NSPasteboardItemDataProvider {
                 if !saved.isEmpty { board.writeObjects(saved) }
             }
         }
-        guard published, destination.unchanged, board.changeCount == ownership else { return false }
+        guard published, focused(), board.changeCount == ownership else { return false }
         let sent = ContinuousClock.now
-        down.postToPid(destination.pid); up.postToPid(destination.pid)
+        inject()
         // A clipboard manager can read before the target does. Ignore early reads,
         // then leave enough quiet time for browser probes and multi-stage paste.
         while sent.duration(to: .now) < .seconds(3) {
-            try? await Task.sleep(for: .milliseconds(25))
+            do { try await Task.sleep(for: .milliseconds(25)) } catch { return false }
             if board.changeCount != ownership { return false }
             if let read = receipt.lastRead, read >= sent, read.duration(to: .now) >= .milliseconds(220) { return true }
         }
