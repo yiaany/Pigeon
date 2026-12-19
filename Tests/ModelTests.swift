@@ -2,7 +2,7 @@ import Testing
 import AVFoundation
 @testable import Wispr
 
-@Test(arguments: ["voice", "ru"]) func localSpeech(_ language: String) async throws {
+@Test(arguments: ["voice", "ru", "mixed"]) func localSpeech(_ language: String) async throws {
     let fixture = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: ".build")
     let files = ModelFiles(root: fixture.appending(path: "TestModels"))
     guard files.installed else { return }
@@ -23,10 +23,14 @@ import AVFoundation
     try #require(voiced.count > 16000)
     let recognizer = SpeechEngine()
     try await recognizer.prepare(files)
-    for prompt in [DictationStyle().tokens, DictationStyle(digits: false, fillers: true, repeats: true).tokens] {
+    let vocabulary = Vocabulary(terms: language == "mixed" ? [.init(spelling: "SwiftUI", heard: "Swift UI")] : [])
+    for prompt in [vocabulary.prompt(.init()), vocabulary.prompt(.init(digits: false, fillers: true, repeats: true))] {
         let start = ContinuousClock.now
         let result = try await recognizer.decode(voiced, prompt: prompt)
         print("Synthetic speech: \(start.duration(to: .now)) \(result)")
-        #expect(result.lowercased().contains(language == "voice" ? "friday" : "запись"))
+        if language == "mixed" {
+            #expect(result.lowercased().contains("настройки"))
+            #expect(vocabulary.apply(result).contains("SwiftUI"))
+        } else { #expect(result.lowercased().contains(language == "voice" ? "friday" : "запись")) }
     }
 }
