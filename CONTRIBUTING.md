@@ -36,7 +36,9 @@ xcodebuild -project Wispr.xcodeproj -scheme Wispr \
   -destination 'platform=macOS,arch=arm64' -derivedDataPath .build test
 ```
 
-For actual speech inference tests, install FFmpeg and the Samantha and Milena macOS voices. Run `zsh Tools/Fixtures.zsh` from the repository root, then run the suite again. The script downloads pinned model assets to `.build/TestModels`. Without those files the speech test returns early. Confirm that the test log contains all three synthetic speech results.
+For speech tests, install FFmpeg and the Samantha, Thomas, Paulina, Anna and Milena macOS voices. Run `zsh Tools/Fixtures.zsh` from the repository root, then run the suite again. The script downloads pinned model assets to `.build/TestModels` and synthesizes [sample phrases](Tools/Multilingual.tsv). Run `zsh Tools/Languages.zsh` to regenerate just the five-language set and the two mixed clips.
+
+Speech tests return early when their fixtures are absent. Look for the three original samples and seven `Language fixture` lines in the test log. The latter check keywords in five languages and both halves of the English–French and English–Spanish clips. The [timing study](docs/BENCHMARKS.md) is separate from these checks.
 
 | Change | Manual check |
 | --- | --- |

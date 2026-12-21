@@ -1,0 +1,111 @@
+run,clip,duration_s,release_to_history_ms,transcript,reference,normalized_match
+1,en-1,1.98338,172.1348,Please send the report before Friday.,Please send the report before Friday.,1
+2,es-2,2.19163,603.1775,El tren sale mañana por la mañana.,El tren sale mañana por la mañana.,1
+3,ru-3,2.27194,152.8245,Можем перенести встречу на понедельник?,Можем перенести встречу на понедельник?,1
+4,en-es,4.807,293.8688,"The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.","The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.",1
+5,fr-2,1.402,128.772,Le train part demain matin.,Le train part demain matin.,1
+6,de-3,2.48527,149.8269,Können wir das Treffen auf Montag verschieben?,Können wir das Treffen auf Montag verschieben?,1
+7,en-fr,4.44465,186.2969,"The train leaves tomorrow morning. Envoie le rapport avant vendredi, s'il te plaît.","The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",1
+8,en-2,1.70713,120.7207,The train leaves tomorrow morning.,The train leaves tomorrow morning.,1
+9,es-3,2.22912,134.6593,¿Podemos pasar la reunión a lunes?,¿Podemos pasar la reunión al lunes?,0
+10,ru-4,1.6455,135.0963,Открой окно и выключи свет.,Открой окно и выключи свет.,1
+11,ru-1,2.63671,157.2018,"Пожалуйста, отправь фичу до пятницы.","Пожалуйста, отправь отчёт до пятницы.",0
+12,fr-3,1.98817,154.7912,Peu ont déplacé la réunion à lundi.,Peut-on déplacer la réunion à lundi ?,0
+13,de-4,2.46219,156.5089,Öffne das Fenster und mach das Licht aus.,Öffne das Fenster und mach das Licht aus.,1
+14,de-1,2.07444,145.3357,Bitte schick den Bericht vor Freitag.,Bitte schick den Bericht vor Freitag.,1
+15,en-3,1.63675,155.3309,Can we move the meeting to Monday?,Can we move the meeting to Monday?,1
+16,es-4,1.93629,151.0537,Abre la ventana y apaga la luz.,Abre la ventana y apaga la luz.,1
+17,es-1,3.09987,154.7493,"Por favor, envía el informe antes del viernes.","Por favor, envía el informe antes del viernes.",1
+18,ru-2,1.95171,174.3301,Поезд отправляется завтра утром.,Поезд отправляется завтра утром.,1
+19,fr-4,2.05271,144.1823,Ouvre la fenêtre et éteins la lumière.,Ouvre la fenêtre et éteins la lumière.,1
+20,fr-1,2.73752,154.7617,"Envoie le rapport avant vendredi, s'il te plaît.","Envoie le rapport avant vendredi, s’il te plaît.",1
+21,de-2,1.83048,140.7238,Der Zug fährt morgen früh ab.,Der Zug fährt morgen früh ab.,1
+22,en-4,1.8625,154.8287,Open the window and turn off the light.,Open the window and turn off the light.,1
+23,en-1,1.98338,132.9388,Please send the report before Friday.,Please send the report before Friday.,1
+24,es-2,2.19163,130.1693,El tren sale mañana por la mañana.,El tren sale mañana por la mañana.,1
+25,ru-3,2.27194,171.358,Можем перенести встречу на понедельник?,Можем перенести встречу на понедельник?,1
+26,en-es,4.807,187.4661,"The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.","The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.",1
+27,fr-2,1.402,132.9763,Le train part demain matin.,Le train part demain matin.,1
+28,de-3,2.48527,185.7034,Können wir das Treffen auf Montag verschieben?,Können wir das Treffen auf Montag verschieben?,1
+29,en-fr,4.44465,190.0121,"The train leaves tomorrow morning. Envoie le rapport avant vendredi, s'il te plaît.","The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",1
+30,en-2,1.70713,123.745,The train leaves tomorrow morning.,The train leaves tomorrow morning.,1
+31,es-3,2.22912,152.8513,¿Podemos pasar la reunión a lunes?,¿Podemos pasar la reunión al lunes?,0
+32,ru-4,1.6455,146.6393,Открой окно и выключи свет.,Открой окно и выключи свет.,1
+33,ru-1,2.63671,180.8821,"Пожалуйста, отправь фичу до пятницы.","Пожалуйста, отправь отчёт до пятницы.",0
+34,fr-3,1.98817,158.0881,Peu ont déplacé la réunion à lundi.,Peut-on déplacer la réunion à lundi ?,0
+35,de-4,2.46219,141.73,Öffne das Fenster und mach das Licht aus.,Öffne das Fenster und mach das Licht aus.,1
+36,de-1,2.07444,140.0287,Bitte schick den Bericht vor Freitag.,Bitte schick den Bericht vor Freitag.,1
+37,en-3,1.63675,126.1746,Can we move the meeting to Monday?,Can we move the meeting to Monday?,1
+38,es-4,1.93629,146.8298,Abre la ventana y apaga la luz.,Abre la ventana y apaga la luz.,1
+39,es-1,3.09987,151.0597,"Por favor, envía el informe antes del viernes.","Por favor, envía el informe antes del viernes.",1
+40,ru-2,1.95171,135.8177,Поезд отправляется завтра утром.,Поезд отправляется завтра утром.,1
+41,fr-4,2.05271,144.4225,Ouvre la fenêtre et éteins la lumière.,Ouvre la fenêtre et éteins la lumière.,1
+42,fr-1,2.73752,160.6717,"Envoie le rapport avant vendredi, s'il te plaît.","Envoie le rapport avant vendredi, s’il te plaît.",1
+43,de-2,1.83048,165.3057,Der Zug fährt morgen früh ab.,Der Zug fährt morgen früh ab.,1
+44,en-4,1.8625,139.9155,Open the window and turn off the light.,Open the window and turn off the light.,1
+45,en-1,1.98338,127.003,Please send the report before Friday.,Please send the report before Friday.,1
+46,es-2,2.19163,130.129,El tren sale mañana por la mañana.,El tren sale mañana por la mañana.,1
+47,ru-3,2.27194,153.9837,Можем перенести встречу на понедельник?,Можем перенести встречу на понедельник?,1
+48,en-es,4.807,178.3279,"The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.","The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.",1
+49,fr-2,1.402,141.3372,Le train part demain matin.,Le train part demain matin.,1
+50,de-3,2.48527,153.2065,Können wir das Treffen auf Montag verschieben?,Können wir das Treffen auf Montag verschieben?,1
+51,en-fr,4.44465,182.2396,"The train leaves tomorrow morning. Envoie le rapport avant vendredi, s'il te plaît.","The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",1
+52,en-2,1.70713,126.7201,The train leaves tomorrow morning.,The train leaves tomorrow morning.,1
+53,es-3,2.22912,141.6135,¿Podemos pasar la reunión a lunes?,¿Podemos pasar la reunión al lunes?,0
+54,ru-4,1.6455,138.5846,Открой окно и выключи свет.,Открой окно и выключи свет.,1
+55,ru-1,2.63671,157.1997,"Пожалуйста, отправь фичу до пятницы.","Пожалуйста, отправь отчёт до пятницы.",0
+56,fr-3,1.98817,158.7923,Peu ont déplacé la réunion à lundi.,Peut-on déplacer la réunion à lundi ?,0
+57,de-4,2.46219,146.5068,Öffne das Fenster und mach das Licht aus.,Öffne das Fenster und mach das Licht aus.,1
+58,de-1,2.07444,135.1639,Bitte schick den Bericht vor Freitag.,Bitte schick den Bericht vor Freitag.,1
+59,en-3,1.63675,118.1515,Can we move the meeting to Monday?,Can we move the meeting to Monday?,1
+60,es-4,1.93629,137.7453,Abre la ventana y apaga la luz.,Abre la ventana y apaga la luz.,1
+61,es-1,3.09987,151.21,"Por favor, envía el informe antes del viernes.","Por favor, envía el informe antes del viernes.",1
+62,ru-2,1.95171,152.234,Поезд отправляется завтра утром.,Поезд отправляется завтра утром.,1
+63,fr-4,2.05271,141.8633,Ouvre la fenêtre et éteins la lumière.,Ouvre la fenêtre et éteins la lumière.,1
+64,fr-1,2.73752,356.6244,"Envoie le rapport avant vendredi, s'il te plaît.","Envoie le rapport avant vendredi, s’il te plaît.",1
+65,de-2,1.83048,126.2592,Der Zug fährt morgen früh ab.,Der Zug fährt morgen früh ab.,1
+66,en-4,1.8625,117.5802,Open the window and turn off the light.,Open the window and turn off the light.,1
+67,en-1,1.98338,313.0869,Please send the report before Friday.,Please send the report before Friday.,1
+68,es-2,2.19163,195.2653,El tren sale mañana por la mañana.,El tren sale mañana por la mañana.,1
+69,ru-3,2.27194,202.853,Можем перенести встречу на понедельник?,Можем перенести встречу на понедельник?,1
+70,en-es,4.807,190.7468,"The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.","The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.",1
+71,fr-2,1.402,134.0182,Le train part demain matin.,Le train part demain matin.,1
+72,de-3,2.48527,148.6573,Können wir das Treffen auf Montag verschieben?,Können wir das Treffen auf Montag verschieben?,1
+73,en-fr,4.44465,331.9742,"The train leaves tomorrow morning. Envoie le rapport avant vendredi, s'il te plaît.","The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",1
+74,en-2,1.70713,127.2295,The train leaves tomorrow morning.,The train leaves tomorrow morning.,1
+75,es-3,2.22912,140.5915,¿Podemos pasar la reunión a lunes?,¿Podemos pasar la reunión al lunes?,0
+76,ru-4,1.6455,141.4137,Открой окно и выключи свет.,Открой окно и выключи свет.,1
+77,ru-1,2.63671,164.0407,"Пожалуйста, отправь фичу до пятницы.","Пожалуйста, отправь отчёт до пятницы.",0
+78,fr-3,1.98817,154.0123,Peu ont déplacé la réunion à lundi.,Peut-on déplacer la réunion à lundi ?,0
+79,de-4,2.46219,144.06,Öffne das Fenster und mach das Licht aus.,Öffne das Fenster und mach das Licht aus.,1
+80,de-1,2.07444,135.2486,Bitte schick den Bericht vor Freitag.,Bitte schick den Bericht vor Freitag.,1
+81,en-3,1.63675,125.603,Can we move the meeting to Monday?,Can we move the meeting to Monday?,1
+82,es-4,1.93629,134.1374,Abre la ventana y apaga la luz.,Abre la ventana y apaga la luz.,1
+83,es-1,3.09987,148.8544,"Por favor, envía el informe antes del viernes.","Por favor, envía el informe antes del viernes.",1
+84,ru-2,1.95171,139.385,Поезд отправляется завтра утром.,Поезд отправляется завтра утром.,1
+85,fr-4,2.05271,148.7271,Ouvre la fenêtre et éteins la lumière.,Ouvre la fenêtre et éteins la lumière.,1
+86,fr-1,2.73752,156.216,"Envoie le rapport avant vendredi, s'il te plaît.","Envoie le rapport avant vendredi, s’il te plaît.",1
+87,de-2,1.83048,155.0841,Der Zug fährt morgen früh ab.,Der Zug fährt morgen früh ab.,1
+88,en-4,1.8625,134.155,Open the window and turn off the light.,Open the window and turn off the light.,1
+89,en-1,1.98338,127.2371,Please send the report before Friday.,Please send the report before Friday.,1
+90,es-2,2.19163,140.0889,El tren sale mañana por la mañana.,El tren sale mañana por la mañana.,1
+91,ru-3,2.27194,164.9445,Можем перенести встречу на понедельник?,Можем перенести встречу на понедельник?,1
+92,en-es,4.807,187.2184,"The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.","The train leaves tomorrow morning. Por favor, envía el informe antes del viernes.",1
+93,fr-2,1.402,126.1009,Le train part demain matin.,Le train part demain matin.,1
+94,de-3,2.48527,171.8421,Können wir das Treffen auf Montag verschieben?,Können wir das Treffen auf Montag verschieben?,1
+95,en-fr,4.44465,185.6822,"The train leaves tomorrow morning. Envoie le rapport avant vendredi, s'il te plaît.","The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",1
+96,en-2,1.70713,126.9973,The train leaves tomorrow morning.,The train leaves tomorrow morning.,1
+97,es-3,2.22912,138.6675,¿Podemos pasar la reunión a lunes?,¿Podemos pasar la reunión al lunes?,0
+98,ru-4,1.6455,165.5783,Открой окно и выключи свет.,Открой окно и выключи свет.,1
+99,ru-1,2.63671,157.4315,"Пожалуйста, отправь фичу до пятницы.","Пожалуйста, отправь отчёт до пятницы.",0
+100,fr-3,1.98817,161.1659,Peu ont déplacé la réunion à lundi.,Peut-on déplacer la réunion à lundi ?,0
+101,de-4,2.46219,181.4181,Öffne das Fenster und mach das Licht aus.,Öffne das Fenster und mach das Licht aus.,1
+102,de-1,2.07444,138.333,Bitte schick den Bericht vor Freitag.,Bitte schick den Bericht vor Freitag.,1
+103,en-3,1.63675,143.2125,Can we move the meeting to Monday?,Can we move the meeting to Monday?,1
+104,es-4,1.93629,134.0789,Abre la ventana y apaga la luz.,Abre la ventana y apaga la luz.,1
+105,es-1,3.09987,160.4301,"Por favor, envía el informe antes del viernes.","Por favor, envía el informe antes del viernes.",1
+106,ru-2,1.95171,141.2621,Поезд отправляется завтра утром.,Поезд отправляется завтра утром.,1
+107,fr-4,2.05271,156.0165,Ouvre la fenêtre et éteins la lumière.,Ouvre la fenêtre et éteins la lumière.,1
+108,fr-1,2.73752,157.8993,"Envoie le rapport avant vendredi, s'il te plaît.","Envoie le rapport avant vendredi, s’il te plaît.",1
+109,de-2,1.83048,140.5871,Der Zug fährt morgen früh ab.,Der Zug fährt morgen früh ab.,1
+110,en-4,1.8625,128.5228,Open the window and turn off the light.,Open the window and turn off the light.,1

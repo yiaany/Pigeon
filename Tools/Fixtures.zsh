@@ -12,3 +12,5 @@ say -v Milena -o .build/mix1.aiff 'Пожалуйста, открой'
 say -v Samantha -o .build/mix2.aiff 'SwiftUI'
 say -v Milena -o .build/mix3.aiff 'и проверь настройки приложения.'
 ffmpeg -v error -y -i .build/mix1.aiff -i .build/mix2.aiff -i .build/mix3.aiff -filter_complex '[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]' -map '[a]' -ar 48000 -ac 1 .build/mixed.wav
+
+zsh Tools/Languages.zsh
