@@ -1,39 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" role="img" aria-labelledby="t d">
-  <title id="t">Pigeon on a 16 GB M5 MacBook Air</title>
-  <desc id="d">Median time from a simulated key release to saved text was 127 milliseconds for short Russian clips, 199 for mixed clips, and 206 for longer Russian clips. Peak process footprint was 1,120 MiB.</desc>
-  <rect width="880" height="304" rx="24" fill="#201f1f"/>
-  <g font-family="system-ui, sans-serif" fill="#f7f4ec">
-    <g font-size="12" font-weight="600" letter-spacing="1.6" fill="#bdb9b2">
-      <text x="34" y="39">RELEASE TO SAVED TEXT · MEDIAN</text>
-      <text x="616" y="39">PEAK MEMORY</text>
-    </g>
-    <path d="M580 28V228M34 244H846" stroke="#474646"/>
-    <g font-size="15">
-      <text x="34" y="88">1.45 s · RU</text>
-      <text x="34" y="144">4.29 s · RU + EN</text>
-      <text x="34" y="200">5.19 s · RU</text>
-    </g>
-    <g fill="#383636">
-      <rect x="178" y="74" width="272" height="17" rx="8.5"/>
-      <rect x="178" y="130" width="272" height="17" rx="8.5"/>
-      <rect x="178" y="186" width="272" height="17" rx="8.5"/>
-    </g>
-    <g fill="#ffc17f">
-      <rect x="178" y="74" width="138.2" height="17" rx="8.5"/>
-      <rect x="178" y="130" width="216.5" height="17" rx="8.5"/>
-      <rect x="178" y="186" width="224.1" height="17" rx="8.5"/>
-    </g>
-    <g font-size="17" font-weight="600" text-anchor="end">
-      <text x="542" y="89">127 ms</text>
-      <text x="542" y="145">199 ms</text>
-      <text x="542" y="201">206 ms</text>
-    </g>
-    <text x="612" y="116" font-size="54" font-weight="600" letter-spacing="-2">1,120<tspan font-size="20" letter-spacing="0" dx="9">MiB</tspan></text>
-    <text x="616" y="157" font-size="15" fill="#dac3eb">26% below the first run</text>
-    <text x="616" y="199" font-size="15" fill="#bdb9b2">769 MiB at rest</text>
-    <g fill="#cbc7c0" font-size="14">
-      <text x="34" y="278">MacBook Air  ·  Apple M5  ·  16 GB</text>
-      <text x="846" y="278" text-anchor="end">100 synthetic dictations  ·  1 model load</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" width="880" height="432" font-family="system-ui, sans-serif">
+<title>Time to save a transcript, in milliseconds</title>
+<rect x="0" y="0" width="880" height="432" rx="24" fill="#1b1a1e"/>
+<text x="34" y="47" fill="#faf7ef" font-size="26" font-weight="650" text-anchor="start">From key release to History</text>
+<text x="34" y="76" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="start">MacBook Air M5   /   16 GB   /   20 runs per language</text>
+<rect x="579" y="38" width="28" height="8" rx="4" fill="#d5bdfb"/>
+<text x="617" y="47" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">Median</text>
+<circle cx="706" cy="42" r="5" fill="#ffb45f"/>
+<text x="719" y="47" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">95th percentile</text>
+<text x="149" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">0</text>
+<rect x="149" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
+<text x="249" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">50</text>
+<rect x="249" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
+<text x="349" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">100</text>
+<rect x="349" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
+<text x="449" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">150</text>
+<rect x="449" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
+<text x="549" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">200</text>
+<rect x="549" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
+<text x="657" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">Median</text>
+<text x="746" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">P95</text>
+<text x="845" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">Matches</text>
+<text x="34" y="156" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">English</text>
+<rect x="149" y="149" width="400" height="2" rx="0" fill="#3a383e"/>
+<rect x="149" y="144" width="254" height="12" rx="6" fill="#d5bdfb"/>
+<circle cx="493" cy="150" r="6" fill="#ffb45f"/>
+<text x="657" y="156" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">127 ms</text>
+<text x="746" y="156" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">172 ms</text>
+<text x="845" y="156" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">20 / 20</text>
+<text x="34" y="203" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">French</text>
+<rect x="149" y="196" width="400" height="2" rx="0" fill="#3a383e"/>
+<rect x="149" y="191" width="309" height="12" rx="6" fill="#d5bdfb"/>
+<circle cx="471" cy="197" r="6" fill="#ffb45f"/>
+<text x="657" y="203" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">154 ms</text>
+<text x="746" y="203" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">161 ms</text>
+<text x="845" y="203" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
+<text x="34" y="250" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">Spanish</text>
+<rect x="149" y="243" width="400" height="2" rx="0" fill="#3a383e"/>
+<rect x="149" y="238" width="288" height="12" rx="6" fill="#d5bdfb"/>
+<circle cx="540" cy="244" r="6" fill="#ffb45f"/>
+<text x="657" y="250" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">144 ms</text>
+<text x="746" y="250" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">195 ms</text>
+<text x="845" y="250" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
+<text x="34" y="297" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">German</text>
+<rect x="149" y="290" width="400" height="2" rx="0" fill="#3a383e"/>
+<rect x="149" y="285" width="292" height="12" rx="6" fill="#d5bdfb"/>
+<circle cx="512" cy="291" r="6" fill="#ffb45f"/>
+<text x="657" y="297" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">146 ms</text>
+<text x="746" y="297" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">181 ms</text>
+<text x="845" y="297" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">20 / 20</text>
+<text x="34" y="344" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">Russian</text>
+<rect x="149" y="337" width="400" height="2" rx="0" fill="#3a383e"/>
+<rect x="149" y="332" width="311" height="12" rx="6" fill="#d5bdfb"/>
+<circle cx="511" cy="338" r="6" fill="#ffb45f"/>
+<text x="657" y="344" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">156 ms</text>
+<text x="746" y="344" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">181 ms</text>
+<text x="845" y="344" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
+<rect x="34" y="374" width="812" height="1" rx="0" fill="#3a383e"/>
+<text x="34" y="406" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="start">Four short clips per language, each played five times. Matches ignore case and punctuation.</text>
 </svg>

@@ -5,21 +5,21 @@
     <img src="Sources/Assets.xcassets/Wordmark.imageset/Wordmark.svg" width="262" alt="Pigeon">
   </picture>
   <h3>Hold a key. Speak. Let go to write.</h3>
-  <p>Local dictation for Mac, powered by <a href="https://huggingface.co/Reson8/Rumble-2-Flash">Reson8’s Rumble 2 Flash</a>.<br>Once the model is on your Mac, you can dictate offline.</p>
+  <p>Dictate in multiple languages on your Mac with <a href="https://huggingface.co/Reson8/Rumble-2-Flash">Reson8’s Rumble 2 Flash</a>.<br>Once the model is on your Mac, you can dictate offline.</p>
   <p>
     <img src="docs/media/mac.svg" alt="macOS 15+" height="30">
     <img src="docs/media/chip.svg" alt="Apple silicon" height="30">
     <img src="docs/media/voice.svg" alt="On-device ASR" height="30">
     <a href="LICENSE"><img src="docs/media/license.svg" alt="Apache 2.0 license" height="30"></a>
   </p>
-  <p><a href="https://github.com/yiaany/Pigeon/releases"><b>Releases</b></a>　·　<a href="#first-dictation">Get started</a>　·　<a href="#performance">Benchmarks</a>　·　<a href="CONTRIBUTING.md">Contribute</a></p>
+  <p><a href="https://github.com/yiaany/Pigeon/releases"><b>Releases</b></a>　·　<a href="#first-dictation">Get started</a>　·　<a href="#performance">Benchmarks</a>　·　<a href="#wispr-flow">Wispr Flow comparison</a>　·　<a href="CONTRIBUTING.md">Contribute</a></p>
   <br>
-  <img src="docs/media/pigeon.png" alt="Pigeon in dark mode showing English and Russian dictations, a shortcut and word counts" width="940">
+  <img src="docs/media/pigeon.png" alt="Pigeon in dark mode with a bilingual note and recent transcripts in five languages" width="940">
 </div>
 
 ## First dictation
 
-1. Open the disk image from [Releases](https://github.com/yiaany/Pigeon/releases) and drag Pigeon into Applications. For development builds, follow the [source build guide](CONTRIBUTING.md#build-on-a-mac).
+1. [Build Pigeon from source](CONTRIBUTING.md#build-on-a-mac) on an Apple silicon Mac with macOS 15 or later. The first disk image is awaiting notarization.
 2. Open Pigeon, choose **Download model** and allow **Microphone** for recording and **Accessibility** for shortcuts and insertion.
 3. Put the cursor in Notes, hold **fn**, say a sentence and release. Try tapping **fn** once to keep recording hands-free.
 
@@ -47,7 +47,11 @@ For a chord like A + S, press the keys within 200 ms of each other. Press modifi
 
 ## A few things to try
 
-**Switch languages mid-sentence.** Say “Пожалуйста, открой SwiftUI и проверь настройки приложения.” Add `SwiftUI` to Dictionary with `Swift UI` under **Heard as** to keep the spelling consistent.
+**Switch languages in one recording.** Hold **fn** for both sentences. Pigeon picks up the language change automatically.
+
+> The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.
+
+**Teach Pigeon a name.** If “Swift UI” keeps showing up in your notes, add `SwiftUI` to Dictionary and enter `Swift UI` under **Heard as**.
 
 **Change your mind about a sentence.** In Style, choose whether to keep fillers and repeated words. Turn on digits if you want “three copies” to come out as “3 copies”.
 
@@ -66,24 +70,36 @@ The initial model download contacts Hugging Face. Automatic checks contact GitHu
 
 </details>
 
-<h2 align="center" id="performance">Performance</h2>
+<h2 align="center" id="performance">Five languages, one Mac</h2>
+
+We played 22 synthetic recordings five times each on a **MacBook Air M5 with 16 GB of memory**. Across all 110 runs, Pigeon saved the transcript in a median of **149 ms** after simulated key release. The 95th percentile was **203 ms**. This clock stops before text goes into another app.
 
 <p align="center">
-  <img src="docs/media/benchmarks.svg" width="880" alt="M5 MacBook Air, 16 GB. Median release-to-save latency 127, 199 and 206 ms for three clip lengths. Peak memory 1,120 MiB.">
+  <img src="docs/media/benchmarks.svg" width="880" alt="Median release to History in milliseconds, by language. English 127, French 154, Spanish 144, German 146, Russian 156.">
 </p>
 
+**What happens when the language changes?** We joined two sentences in different voices and played them as one recording. Both combinations matched the reference on every repeat.
+
+| Language switch | Audio | Median | P95 | Matches |
+| :--- | ---: | ---: | ---: | ---: |
+| English → French | 4.44 s | 186 ms | 332 ms | 5/5 |
+| English → Spanish | 4.81 s | 187 ms | 294 ms | 5/5 |
+
 <details>
-<summary><b>See the measurements and their limits</b></summary>
+<summary><b>Where did Pigeon make mistakes?</b></summary>
 
-We ran 100 sequential dictations in an isolated optimized build on a **MacBook Air with Apple M5 and 16 GB of unified memory**. The model stayed loaded throughout. All 100 reached a temporary History database.
+After ignoring case and punctuation, **19 of 22 distinct clips** matched on every repeat. The same three errors recurred five times each. Spanish lost a letter in “al lunes”, French misheard “Peut-on déplacer” and Russian substituted “фичу” for “отчёт”.
 
-| Synthetic clip | Runs | Median | 95th percentile |
-| :--- | ---: | ---: | ---: |
-| Russian · 1.45 s | 50 | 127 ms | 158 ms |
-| Russian + English · 4.29 s | 25 | 199 ms | 219 ms |
-| Russian · 5.19 s | 25 | 206 ms | 261 ms |
+There was one synthetic voice per language. These examples test repeatability on a small set of clean clips. Real speakers, accents and noisy rooms need separate testing.
 
-The clock started at a simulated hotkey release and stopped after the transcript reached History. Ten short clips played at real-time speed, with a median of 126 ms. The rest were fed faster than real time. Microphone latency, physical keyboard events and insertion into a second app were outside the measurement.
+[See each transcript and reference](docs/data/multilingual.csv) · [Read the method](docs/BENCHMARKS.md)
+
+</details>
+
+<details>
+<summary><b>Memory, idle CPU and startup</b></summary>
+
+We measured memory in a separate run of 100 consecutive dictations per build on the same Mac.
 
 | Process footprint | Earlier build | Optimized build |
 | :--- | ---: | ---: |
@@ -91,22 +107,23 @@ The clock started at a simulated hotkey release and stopped after the transcript
 | Idle with model loaded | 778 MiB | 769 MiB |
 | Median during the run | 903 MiB | 910 MiB |
 | Peak during the run | 1,522 MiB | 1,120 MiB |
-| Settled after the last dictation | 867 MiB | 860 MiB |
+| Eight seconds after the last dictation | 867 MiB | 860 MiB |
 
-Idle CPU stayed below 0.1% of one core over the measured interval. Six paired launches with warm system caches took a median of 328 ms before optimization and 253 ms after. Those are fresh processes with cached resources. We did not establish a repeatable cold-boot time.
+Idle CPU stayed below 0.1% of one core over the measured interval. Six paired launches with warm system caches took a median of 328 ms before optimization and 253 ms after. We did not establish a repeatable cold-boot time.
 
-See [measurement notes](docs/BENCHMARKS.md) for the test setup and caveats.
-
-</details>
-
-<details>
-<summary><b>How does this compare with Wispr Flow?</b></summary>
-
-Wispr reports a [latency budget under 700 ms](https://wisprflow.ai/canto-1-results) from the end of speech to visible text, including network, formatting and operating system time. It also reports a 54% reduction in the share of desktop dictations taking longer than one second after introducing Canto 1.
-
-Pigeon’s 127 ms figure measures a shorter path and a specific clip. A speed ratio would be misleading. Wispr’s [Mac requirements](https://docs.wisprflow.ai/articles/1036674442-supported-devices-and-system-requirements) recommend 8 GB of system RAM. We found no matching published process-memory, idle CPU or startup measurements on this hardware.
+[Memory and launch measurements](docs/BENCHMARKS.md#memory-and-startup)
 
 </details>
+
+<h2 align="center" id="wispr-flow">How does Pigeon compare with Wispr Flow?</h2>
+
+<p align="center">
+  <img src="docs/media/wispr-flow.svg" width="880" alt="Pigeon measured a 149 ms median to History. Wispr Flow targets under 700 ms to visible text and reports 54% fewer desktop dictations taking over a second after Canto 1.">
+</p>
+
+Pigeon runs speech recognition locally. Its histogram counts how many recordings finished in each time range. [Wispr’s Canto 1 report](https://wisprflow.ai/canto-1-results) includes network time, formatting and delivery to the screen in its **under-700 ms target**. The bars show the change in slow desktop dictations relative to Wispr’s own baseline.
+
+To compare speed directly, we’d need to play the same recordings through both apps and time the last character appearing in the same editor. [More on the comparison](docs/BENCHMARKS.md#comparing-other-dictation-apps)
 
 ## Credits
 

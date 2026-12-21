@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 389" width="880" height="389" font-family="system-ui, sans-serif">
+<title>Pigeon measurements and Wispr Flow’s published goals and results</title>
+<rect x="0" y="0" width="880" height="389" rx="24" fill="#1b1a1e"/>
+<rect x="439" y="32" width="1" height="276" rx="0" fill="#3a383e"/>
+<text x="32" y="50" fill="#d5bdfb" font-size="25" font-weight="650" text-anchor="start">Pigeon</text>
+<text x="32" y="79" fill="#c3bec8" font-size="16" font-weight="500" text-anchor="start">Simulated release → saved transcript</text>
+<text x="32" y="143" fill="#faf7ef" font-size="45" font-weight="650" text-anchor="start">149 ms</text>
+<text x="220" y="141" fill="#c3bec8" font-size="16" font-weight="500" text-anchor="start">observed median</text>
+<text x="32" y="177" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="start">110 local runs   /   P95 of 203 ms</text>
+<text x="470" y="50" fill="#ffb45f" font-size="25" font-weight="650" text-anchor="start">Wispr Flow</text>
+<text x="470" y="79" fill="#c3bec8" font-size="16" font-weight="500" text-anchor="start">End of speech → visible text</text>
+<text x="470" y="143" fill="#faf7ef" font-size="45" font-weight="650" text-anchor="start">&lt;700 ms</text>
+<text x="712" y="141" fill="#c3bec8" font-size="16" font-weight="500" text-anchor="start">latency budget</text>
+<text x="470" y="177" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="start">54% fewer slow dictations on desktop</text>
+<rect x="32" y="281" width="29" height="1" rx="3" fill="#3a383e"/>
+<rect x="65" y="281" width="29" height="1" rx="3" fill="#3a383e"/>
+<rect x="98" y="281" width="29" height="1" rx="3" fill="#3a383e"/>
+<rect x="131" y="281" width="29" height="1" rx="3" fill="#3a383e"/>
+<rect x="164" y="276" width="29" height="5" rx="3" fill="#d5bdfb"/>
+<text x="178" y="269" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">4</text>
+<rect x="197" y="215" width="29" height="66" rx="3" fill="#d5bdfb"/>
+<text x="211" y="208" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">53</text>
+<rect x="230" y="237" width="29" height="44" rx="3" fill="#d5bdfb"/>
+<text x="244" y="230" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">35</text>
+<rect x="263" y="266" width="29" height="15" rx="3" fill="#d5bdfb"/>
+<text x="277" y="259" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">12</text>
+<rect x="296" y="280" width="29" height="1" rx="3" fill="#d5bdfb"/>
+<text x="310" y="273" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">1</text>
+<rect x="329" y="281" width="29" height="1" rx="3" fill="#3a383e"/>
+<rect x="362" y="275" width="29" height="6" rx="3" fill="#d5bdfb"/>
+<text x="376" y="268" fill="#d5bdfb" font-size="14" font-weight="600" text-anchor="middle">5</text>
+<text x="32" y="304" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="start">0</text>
+<text x="164" y="304" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">100</text>
+<text x="296" y="304" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">200</text>
+<text x="398" y="304" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">250+ ms</text>
+<text x="470" y="227" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">Before</text>
+<rect x="545" y="215" width="250" height="14" rx="7" fill="#ffb45f"/>
+<text x="806" y="227" fill="#ffb45f" font-size="15" font-weight="600" text-anchor="start">100</text>
+<text x="470" y="265" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">Canto 1</text>
+<rect x="545" y="253" width="115" height="14" rx="7" fill="#ffb45f"/>
+<text x="671" y="265" fill="#ffb45f" font-size="15" font-weight="600" text-anchor="start">46</text>
+<text x="470" y="304" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="start">Over 1 second   /   baseline indexed to 100</text>
+<rect x="32" y="328" width="816" height="1" rx="0" fill="#3a383e"/>
+<text x="440" y="362" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="middle">Different endpoints. A direct speed comparison would require timing both apps through paste.</text>
+</svg>

@@ -3,7 +3,7 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-Native macOS 15+ on Apple Silicon. English interface. Multilingual dictation, including mixed Russian and English for developers.
+Native macOS 15+ on Apple Silicon. English interface. Multilingual dictation with automatic language detection and language switching within a recording.
 
 ## Stack
 Swift 6, AppKit and SwiftUI, AVAudioEngine, Accelerate, Silero Core ML, MLX Swift with Rumble-2-Flash 8-bit, Accessibility, GRDB/SQLite.
