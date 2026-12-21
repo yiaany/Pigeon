@@ -21,7 +21,7 @@ import Foundation
         destination = target
         let vocabulary = Vocabulary(terms: terms, hints: target?.hints ?? [])
         let prompt = vocabulary.prompt(style)
-        let app = target?.app ?? "Wispr"
+        let app = target?.app ?? "Pigeon"
         result = Task {
             let (segments, sink) = AsyncThrowingStream<[Float], Error>.makeStream()
             let measure: @Sendable ([Double]) -> Void = { values in

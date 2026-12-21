@@ -25,7 +25,7 @@ struct Setup: View {
                 }
                 if engine.access && engine.microphone && engine.model == .ready && !engine.listeningForKey {
                     Button("Reconnect shortcut") { engine.refreshPermissions() }
-                    Text("If this keeps happening, quit Wispr and reopen it.").foregroundStyle(Color.muted)
+                    Text("If this keeps happening, quit Pigeon and reopen it.").foregroundStyle(Color.muted)
                 }
             }.padding(24)
         }.surface().onAppear { entered = true }
@@ -44,7 +44,7 @@ struct Setup: View {
                     let x = Double(i - count / 2) / 29
                     let envelope = pow(1 - abs(x), 1.3)
                     let pulse = 0.19 + 0.81 * abs(cos(11 * x + 0.1) * cos(4 * x - 0.48))
-                    Capsule().fill(Color.highlight.opacity(0.28 + 0.72 * envelope))
+                    Capsule().fill(Color.ink.opacity(0.28 + 0.72 * envelope))
                         .frame(width: 3.6, height: 4 + 73 * envelope * pulse)
                         .frame(width: geo.size.width / CGFloat(count))
                 }
@@ -58,7 +58,7 @@ struct Setup: View {
             Button { engine.prepare(download: true) } label: { ActionLabel(title: "Download model · 724 MB", symbol: "arrow.down.to.line") }.buttonStyle(PressStyle())
         case .downloading(let progress):
             HStack {
-                ProgressView(value: progress).tint(.honey).frame(width: 150)
+                ProgressView(value: progress).tint(.ink).frame(width: 150)
                 Text(progress, format: .percent.precision(.fractionLength(0))).monospacedDigit()
                 IconButton(icon: "xmark", title: "Cancel download", action: engine.cancelDownload)
             }.frame(height: 37)
@@ -67,7 +67,7 @@ struct Setup: View {
         case .failed(let reason):
             Text(reason).foregroundStyle(Color.muted).padding(.horizontal).fixedSize(horizontal: false, vertical: true)
             Button("Retry download") { engine.prepare(download: true) }
-        case .ready: Label("Model ready", systemImage: "checkmark.circle.fill").foregroundStyle(Color.mintInk).frame(height: 37)
+        case .ready: Label("Model ready", systemImage: "checkmark.circle.fill").foregroundStyle(Color.ink).frame(height: 37)
         }
     }
     private func permission(_ icon: String, _ title: String, _ description: String, _ granted: Bool,
@@ -79,7 +79,7 @@ struct Setup: View {
                 Text(description).font(.system(size: 12)).foregroundStyle(Color.muted)
             }
             Spacer()
-            if granted { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.mintInk).accessibilityLabel("Allowed") }
+            if granted { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.ink).accessibilityLabel("Allowed") }
             else { Button("Allow", action: action).controlSize(.regular) }
         }
     }

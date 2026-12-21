@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIconFile</key>
-    <string>Wispr.icns</string>
+    <string>Pigeon.icns</string>
     <key>CFBundleLocalizations</key>
     <array><string>en</string></array>
 </dict>

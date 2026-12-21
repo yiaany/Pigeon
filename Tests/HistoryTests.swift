@@ -17,3 +17,22 @@ import Testing
     await history.settle()
     #expect(history.totals.count == 0)
 }
+
+@Test @MainActor func usageIncludesAllAppsRegardlessOfSearchAndPagination() async throws {
+    let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let history = History(directory: directory)
+    for (name, text) in [("Notes", "First note"), ("Mail", "One"), ("Notes", "Другая запись")] {
+        history.save(Transcript(id: UUID(), date: .now, text: text, app: name, seconds: 1))
+    }
+    history.query = "One"
+    history.refresh(limit: 1)
+    await history.settle()
+    #expect(history.rows.count == 1)
+    let usage = await history.appUsage()
+    #expect(usage.map(\.app) == ["Notes", "Mail"])
+    #expect(usage.map(\.words) == [4, 1])
+    history.clear()
+    await history.settle()
+    #expect(await history.appUsage().isEmpty)
+}

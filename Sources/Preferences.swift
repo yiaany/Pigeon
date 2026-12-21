@@ -4,6 +4,8 @@ struct Preferences: View {
     @Bindable var engine: Dictation
     @AppStorage("theme") private var theme: Theme = .system
     var body: some View {
+        @Bindable var overlay = engine.overlay
+        @Bindable var sounds = engine.sounds
         VStack(alignment: .leading, spacing: 16) {
             SectionTitle("General")
             VStack(spacing: 17) {
@@ -18,22 +20,56 @@ struct Preferences: View {
                 HStack {
                     Label("Dictation shortcut", systemImage: "keyboard")
                     Spacer()
-                    Picker("Dictation shortcut", selection: $engine.shortcut) {
-                        ForEach(Shortcut.allCases, id: \.self) { Text($0.rawValue) }
-                    }.labelsHidden().frame(width: 157).disabled(engine.recording)
+                    ShortcutButton(engine: engine).disabled(engine.recording)
                 }
             }.padding(20).surface()
-            SectionTitle("Transcription").padding(.top, 14)
+            SectionTitle("Recording bar").padding(.top, 6)
+            VStack(spacing: 14) {
+                HStack {
+                    Label("Screen edge", systemImage: "rectangle.bottomthird.inset.filled")
+                    Spacer()
+                    Picker("Screen edge", selection: $overlay.edge) {
+                        ForEach(BarEdge.allCases, id: \.self) { Text($0.rawValue) }
+                    }.labelsHidden().pickerStyle(.segmented).frame(width: 212)
+                }
+                Divider()
+                HStack {
+                    Label("Play start and stop sounds", systemImage: "speaker.wave.2")
+                    Spacer()
+                    Toggle("Play start and stop sounds", isOn: $sounds.enabled).labelsHidden().toggleStyle(.switch).tint(.apricot)
+                }
+            }.padding(20).surface()
+        }
+    }
+}
+
+struct StyleView: View {
+    @Bindable var engine: Dictation
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    private var sample: String {
+        let style = engine.style
+        let start = style.fillers ? "Um, send " : "Send "
+        let repeats = style.repeats ? "me, me " : "me "
+        return start + repeats + (style.digits ? "3" : "three") + " copies by Friday."
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 14) {
+                SectionTitle("Example")
+                Text("“Um, send me, me three copies by Friday.”").foregroundStyle(Color.muted)
+                Text(sample).font(.custom("Georgia", size: 24)).contentTransition(.opacity)
+                    .animation(reduce ? nil : .easeOut(duration: 0.18), value: sample)
+            }.padding(24).frame(maxWidth: .infinity, alignment: .leading).surface()
+            SectionTitle("Transcription").padding(.top, 8)
             VStack(spacing: 15) {
                 option("Write numbers as digits", $engine.style.digits)
                 Divider()
                 option("Keep filler words", $engine.style.fillers)
                 Divider()
                 option("Keep repeated words", $engine.style.repeats)
-            }.toggleStyle(.switch).padding(20).surface()
-            Text("Rumble 2 Flash · 8-bit · Automatic language detection").foregroundStyle(Color.muted)
-            Label("Wispr saves text and statistics locally. Audio is never saved.", systemImage: "lock")
-                .foregroundStyle(Color.muted).font(.system(size: 12))
+            }.toggleStyle(.switch).tint(.apricot).padding(20).surface()
+            Text("These preferences apply to your next dictation.").foregroundStyle(Color.muted)
         }
     }
     private func option(_ title: String, _ enabled: Binding<Bool>) -> some View {

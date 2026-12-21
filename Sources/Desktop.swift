@@ -1,97 +1,173 @@
 import SwiftUI
 
 enum Page: String, CaseIterable {
-    case home = "Home", history = "History", dictionary = "Dictionary", preferences = "Settings"
-    var icon: String {
-        switch self { case .home: "house"; case .history: "clock.arrow.circlepath"; case .dictionary: "book.closed"; case .preferences: "gearshape" }
-    }
+    case home = "Home", history = "History", insights = "Insights", dictionary = "Dictionary"
+    case style = "Style", preferences = "Settings", help = "Help"
 }
 
 struct Desktop: View {
     let engine: Dictation
-    @State var page: Page = .home
+    let ready: Bool
+    @Binding var page: Page
+    @State private var collapsed = false
     @State private var hovered: Page?
+    @State private var privacy = false
+    @State private var shortcuts = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.colorScheme) private var scheme
+    @Namespace private var selection
     @AppStorage("theme") private var theme: Theme = .system
-    private var name: String { NSFullUserName().split(separator: " ").first.map(String.init) ?? "" }
-    private var title: String {
-        if page != .home { return page.rawValue }
-        let greeting = engine.history.totals.count == 0 ? "Welcome" : "Welcome back"
-        return name.isEmpty ? greeting : "\(greeting), \(name)"
-    }
+
     var body: some View {
-        HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 9) {
-                    Mark()
-                    Text("Wispr").font(.system(size: 21, weight: .semibold)).tracking(-0.65)
-                }.padding(.leading, 12).padding(.bottom, 25)
-                ForEach(Page.allCases, id: \.self) { item in
-                    if item == .preferences { Spacer() }
-                    Button { page = item } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: item.icon).frame(width: 19)
-                            Text(item.rawValue).fontWeight(page == item ? .semibold : .regular)
-                            Spacer()
-                        }.padding(.horizontal, 12).frame(height: 36)
-                            .background(Color.ink.opacity(page == item ? 0.095 : hovered == item ? 0.055 : 0), in: RoundedRectangle(cornerRadius: 9))
-                            .contentShape(Rectangle())
-                    }.buttonStyle(PressStyle()).onHover { hovered = $0 ? item : nil }
-                        .accessibilityAddTraits(page == item ? .isSelected : [])
-                }
-            }.padding(.horizontal, 12).padding(.top, 55).padding(.bottom, 20).frame(width: 182)
-            VStack(spacing: 0) {
-                HStack(spacing: 14) {
-                    Text(title).font(.system(size: 25, weight: .semibold)).tracking(-0.7).lineLimit(1)
-                    Spacer()
-                    if engine.ready {
-                        Button { engine.toggle() } label: {
-                            ActionLabel(title: engine.recording ? "Finish" : "Dictate", symbol: engine.recording ? "checkmark" : "mic.fill")
-                        }.buttonStyle(PressStyle())
-                    }
-                    IconButton(icon: "circle.lefthalf.filled", title: "Change appearance") {
-                        theme = (theme.scheme ?? (NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? .dark : .light)) == .dark ? .light : .dark
-                    }
-                }.frame(height: 42).padding(.top, 25).padding(.horizontal, 34).padding(.bottom, 20)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        if let issue = engine.history.issue { Text(issue).foregroundStyle(Color.highlight) }
-                        switch page {
-                        case .home:
-                            HStack(alignment: .top, spacing: 24) {
-                                VStack(alignment: .leading, spacing: 22) {
-                                    if !engine.ready { Setup(engine: engine) }
-                                    if engine.ready || engine.history.totals.count > 0 {
-                                        Timeline(history: engine.history, recent: true)
-                                        if engine.history.totals.count > 12 { Button("View all transcripts") { page = .history } }
-                                    }
-                                }.frame(maxWidth: .infinity)
-                                VStack(spacing: 18) {
-                                    if engine.ready || engine.history.totals.count > 0 { Statistics(totals: engine.history.totals) }
-                                    guide
-                                }.frame(width: 198)
+        VStack(spacing: 0) {
+            titleBar
+            HStack(spacing: 0) {
+                navigation
+                    .frame(width: collapsed ? 60 : 216)
+                GeometryReader { bounds in
+                    let compact = bounds.size.width < 870
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
+                            if let issue = engine.history.issue { Text(issue).foregroundStyle(Color.muted) }
+                            if page != .dictionary {
+                                Text(page == .home ? greeting : page.rawValue).pageTitle()
+                                    .lineLimit(1).truncationMode(.tail)
                             }
-                        case .history: Timeline(history: engine.history, recent: false)
-                        case .dictionary: DictionaryView(history: engine.history)
-                        case .preferences: Preferences(engine: engine)
+                            content(compact: compact)
                         }
-                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 34).padding(.bottom, 32)
-                }.id(page)
-            }.background(Color.paper, in: RoundedRectangle(cornerRadius: 18))
-                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.line))
-                .padding([.bottom, .trailing], 7).padding(.top, 34)
-        }.foregroundStyle(Color.ink).font(.system(size: 13)).background(Color.rail.ignoresSafeArea())
-            .frame(minWidth: 910, minHeight: 610)
+                        .frame(maxWidth: page == .home ? 1220 : 800, alignment: .leading)
+                        .padding(compact ? 26 : 40)
+                        .frame(maxWidth: .infinity)
+                    }
+                    .id(page)
+                    .transition(reduce ? .opacity : .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 6)), removal: .opacity))
+                }
+                .animation(.easeOut(duration: 0.18), value: page)
+                .background(Color.paper)
+                .clipShape(RoundedRectangle(cornerRadius: 23))
+                .overlay(RoundedRectangle(cornerRadius: 23).strokeBorder(Color.line).allowsHitTesting(false))
+                .padding([.trailing, .bottom], 8)
+            }
+        }
+        .foregroundStyle(Color.ink).font(.system(size: 14)).tint(Color.ink)
+        .background(Color.rail).ignoresSafeArea(.container, edges: .top)
+        .frame(minWidth: 910, minHeight: 610)
     }
 
-    private var guide: some View {
-        VStack(alignment: .leading, spacing: 17) {
+    private var greeting: String {
+        let first = NSFullUserName().split(separator: " ").first.map(String.init) ?? ""
+        let prefix = engine.history.totals.count == 0 ? "Welcome" : "Welcome back"
+        return first.isEmpty ? prefix : "\(prefix), \(first)"
+    }
+
+    private var titleBar: some View {
+        HStack(spacing: 4) {
+            IconButton(icon: "sidebar.left", title: "Toggle sidebar") {
+                withAnimation(reduce ? nil : .spring(duration: 0.28, bounce: 0)) { collapsed.toggle() }
+            }.keyboardShortcut("s", modifiers: [.command, .control])
+                .offset(y: -8) // Native traffic lights are centered 16 pt from the top.
+            Spacer()
+            if ready && (page != .home || engine.recording) {
+                IconButton(icon: engine.recording ? "checkmark.circle" : "waveform",
+                           title: engine.recording ? "Finish dictation" : "Dictate to History") { engine.toggle() }
+            }
+            Button { privacy.toggle() } label: {
+                Label("On this Mac", systemImage: "lock")
+                    .font(.custom("AvenirNext-Medium", size: 14))
+                    .padding(.horizontal, 12).frame(height: 32)
+                    .background(Color.plumWash, in: RoundedRectangle(cornerRadius: 8))
+                    .foregroundStyle(Color.plum)
+            }.buttonStyle(PressStyle()).padding(.trailing, 2)
+                .popover(isPresented: $privacy) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Local dictation", systemImage: "lock").font(.headline)
+                        Text("Pigeon processes your speech on this Mac. Your transcripts and dictionary stay here. Audio is never saved.")
+                            .fixedSize(horizontal: false, vertical: true).lineSpacing(3)
+                        Button("Open data folder") { NSWorkspace.shared.open(ModelFiles.support) }
+                    }.padding(20).frame(width: 300)
+                }
+            IconButton(icon: scheme == .dark ? "sun.max" : "moon", title: "Change appearance") {
+                theme = scheme == .dark ? .light : .dark
+            }
+            IconButton(icon: "keyboard", title: "Keyboard shortcuts") { shortcuts.toggle() }
+                .popover(isPresented: $shortcuts) {
+                    ShortcutGuide(shortcut: engine.shortcut).padding(22).frame(width: 322)
+                }
+            IconButton(icon: "person.crop.circle", title: "My activity") { page = .insights }
+        }
+        .padding(.leading, 84).padding(.trailing, 8).frame(height: 48)
+        .background(Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()))
+    }
+
+    private var navigation: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 2) {
+                Mark().frame(width: 36, height: 36)
+                if !collapsed {
+                    Text("Pigeon").font(.custom("AvenirNext-Bold", size: 21)).tracking(-0.9).fixedSize()
+                }
+            }.frame(height: 24).padding(.top, 16).padding(.bottom, 27)
+            ForEach(Page.allCases, id: \.self) { item in
+                if item == .preferences { Spacer(); Hairline().padding(.bottom, 6) }
+                Button { page = item } label: {
+                    HStack(spacing: 8) {
+                        NavigationGlyph(item: item)
+                        if !collapsed { Text(item.rawValue).font(.custom("AvenirNext-Medium", size: 14)).fixedSize() }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 9).frame(height: 36)
+                    .background {
+                        if page == item {
+                            RoundedRectangle(cornerRadius: 6).fill(Color.selected)
+                                .matchedGeometryEffect(id: "selectedPage", in: selection)
+                        } else if hovered == item {
+                            RoundedRectangle(cornerRadius: 6).fill(Color.ink.opacity(0.055))
+                        }
+                    }.contentShape(Rectangle())
+                }.buttonStyle(PressStyle()).help(item.rawValue).accessibilityLabel(item.rawValue)
+                    .onHover { hovered = $0 ? item : nil }
+                    .accessibilityAddTraits(page == item ? .isSelected : [])
+            }
+        }.animation(reduce ? nil : .spring(duration: 0.24, bounce: 0), value: page)
+            .animation(.easeOut(duration: 0.12), value: hovered)
+            .padding(.horizontal, 12).padding(.bottom, 12).clipped()
+    }
+
+    @ViewBuilder private func content(compact: Bool) -> some View {
+        switch page {
+        case .home:
+            HStack(alignment: .top, spacing: compact ? 16 : 24) {
+                VStack(spacing: 24) {
+                    if !ready { Setup(engine: engine) }
+                    if ready || engine.history.totals.count > 0 {
+                        Timeline(history: engine.history, recent: true, compact: compact) { page = .history }
+                    }
+                }.frame(maxWidth: .infinity)
+                ActivityCard(engine: engine, ready: ready, compact: compact) { page = .preferences }
+                    .frame(width: compact ? 212 : 250)
+            }
+        case .history: Timeline(history: engine.history, recent: false, compact: compact)
+        case .insights: Insights(history: engine.history)
+        case .dictionary: DictionaryView(history: engine.history)
+        case .style: StyleView(engine: engine)
+        case .preferences: Preferences(engine: engine)
+        case .help: ShortcutGuide(shortcut: engine.shortcut).padding(24).surface()
+        }
+    }
+}
+
+struct ShortcutGuide: View {
+    let shortcut: Shortcut
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
             SectionTitle("How to dictate")
-            Keycap(key: engine.shortcut.rawValue)
-            Text("Hold to talk. Release to insert your text.")
-            Divider()
-            Text("Tap once or twice to go hands-free. Tap again to finish.")
-            HStack(spacing: 9) { Keycap(key: "esc"); Text("Cancel") }
-            Button { page = .preferences } label: { Text("Change shortcut").foregroundStyle(Color.highlight).fontWeight(.medium) }.buttonStyle(.plain)
-        }.lineSpacing(3).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading).padding(20).surface()
+            HStack { Keycap(key: shortcut.label); Text("Hold to talk, release to insert.") }
+            Text("Tap once or twice to go hands-free. Tap again to finish.").lineSpacing(3)
+            Hairline()
+            HStack { Keycap(key: "esc"); Text("Cancel dictation") }
+            Text("Change the dictation shortcut in Settings.")
+                .foregroundStyle(Color.muted).lineSpacing(3)
+        }.frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
     }
 }

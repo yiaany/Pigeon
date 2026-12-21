@@ -7,6 +7,8 @@ import Observation
     let history: History
     let overlay = Overlay()
     let hotkey = Hotkey()
+    let sounds = DictationSounds()
+    private var audioStarted = false
     private let engine = SpeechEngine()
     private var download: Task<Void, Never>?
     private var active: Session?
@@ -20,7 +22,7 @@ import Observation
     var ready: Bool { model == .ready && microphone && access && listeningForKey }
     var recording: Bool { active != nil }
     var shortcut: Shortcut {
-        didSet { hotkey.shortcut = shortcut; UserDefaults.standard.set(shortcut.rawValue, forKey: "shortcut") }
+        didSet { hotkey.shortcut = shortcut; shortcut.save(to: .standard) }
     }
     var style: DictationStyle {
         didSet {
@@ -33,22 +35,26 @@ import Observation
     init(history: History = History()) {
         self.history = history
         let defaults = UserDefaults.standard
-        shortcut = Shortcut(rawValue: defaults.string(forKey: "shortcut") ?? "") ?? .fn
+        shortcut = Shortcut.load(from: defaults)
         style = .init(digits: !defaults.bool(forKey: "spellNumbers"), fillers: defaults.bool(forKey: "fillers"), repeats: defaults.bool(forKey: "repeats"))
         hotkey.shortcut = shortcut
         hotkey.handle = { [weak self] action in
             switch action { case .begin: self?.begin(); case .finish: self?.finish() }
         }
         hotkey.cancel = { [weak self] in self?.cancel() }
+        hotkey.escapeDrag = { [weak self] in self?.overlay.endDrag() ?? false }
+        hotkey.lock = { [weak self] in self?.overlay.lock() }
         overlay.finish = { [weak self] in self?.finish() }
         overlay.cancel = hotkey.cancel
         overlay.undo = { [weak self] in self?.undo() }
         overlay.dismiss = { [weak self] in self?.dismiss() }
     }
     func launch() {
-        guard !ProcessInfo.processInfo.arguments.contains("-XCTest"), NSClassFromString("XCTestCase") == nil else { return }
-        refreshPermissions()
+        let process = ProcessInfo.processInfo
+        guard !process.arguments.contains("-XCTest"), process.environment["XCTestConfigurationFilePath"] == nil,
+              process.environment["XCTestBundlePath"] == nil, NSClassFromString("XCTestCase") == nil else { return }
         if model == .missing && ModelFiles.current.installed { prepare(download: false) }
+        refreshPermissions()
     }
     func refreshPermissions() {
         microphone = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
@@ -71,6 +77,10 @@ import Observation
         guard download == nil else { return }
         let files = ModelFiles.current
         model = fetch ? .downloading(0) : .warming
+        // Start local weights immediately, even while the main actor builds the first window.
+        let preload = fetch ? nil : Task.detached(priority: .userInitiated) { [engine] in
+            try await engine.prepare(files)
+        }
         download = Task {
             defer { download = nil }
             do {
@@ -80,10 +90,12 @@ import Observation
                             if case .downloading(let old) = self.model, value > old { self.model = .downloading(value) }
                         }
                     }
+                    try Task.checkCancellation()
+                    model = .warming
+                    try await engine.prepare(files)
+                } else {
+                    try await preload?.value
                 }
-                try Task.checkCancellation()
-                model = .warming
-                try await engine.prepare(files)
                 model = .ready
                 refreshPermissions()
             } catch { model = Task.isCancelled ? .missing : .failed(error.localizedDescription) }
@@ -98,12 +110,18 @@ import Observation
         guard active == nil else { return }
         guard ready else { hotkey.trigger = Trigger(); return }
         dismiss()
+        audioStarted = false
+        overlay.handsFree = hotkey.trigger.lockedAt != nil
         overlay.levels = Array(repeating: 0, count: 13)
         overlay.show(.listening)
         do {
             let session = try Session(engine: engine, terms: history.terms, style: style, meter: { [weak self] id, values in
                 guard let self, active?.id == id else { return }
-                active?.recorder.receivedAudio()
+                if !audioStarted {
+                    audioStarted = true
+                    active?.recorder.receivedAudio()
+                    sounds.play(starting: true)
+                }
                 overlay.levels = values
             }, disconnect: { [weak self] id in
                 if self?.active?.id == id { self?.finish() }
@@ -120,6 +138,7 @@ import Observation
         hotkey.trigger = Trigger()
         active = nil
         session.recorder.stop()
+        if audioStarted { sounds.play(starting: false) }
         enqueue(session)
     }
     private func enqueue(_ session: Session) {

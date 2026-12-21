@@ -55,7 +55,7 @@ struct Totals: FetchableRecord, Decodable {
     }
 
     private func write(_ change: (Database) throws -> Void) {
-        guard let queue else { issue = "History is unavailable. Restart Wispr to try again."; return }
+        guard let queue else { issue = "History is unavailable. Restart Pigeon to try again."; return }
         do { try queue.write(change); refresh() } catch { issue = error.localizedDescription }
     }
     func save(_ entry: Transcript) { write { try entry.insert($0) } }
@@ -91,3 +91,25 @@ struct Totals: FetchableRecord, Decodable {
 }
 
 extension Term: FetchableRecord, PersistableRecord {}
+
+struct AppUsage: FetchableRecord, Decodable, Sendable {
+    let app: String
+    let words: Int
+}
+
+extension History {
+    func appUsage() async -> [AppUsage] {
+        guard let queue else { return [] }
+        do {
+            return try await queue.read { db in
+                try AppUsage.fetchAll(db, sql: """
+                    SELECT app, sum(words) AS words FROM transcript
+                    GROUP BY app ORDER BY words DESC, app COLLATE NOCASE
+                    """)
+            }
+        } catch {
+            if !Task.isCancelled { issue = "Couldn’t read activity by app." }
+            return []
+        }
+    }
+}

@@ -25,7 +25,7 @@
 
 /* Begin PBXFileReference section */
 		C916F7817E58C1F947738625 /* WisprTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WisprTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		D280D6A48636C8ABFE26C9A4 /* Wispr.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wispr.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D280D6A48636C8ABFE26C9A4 /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -67,7 +67,7 @@
 		7A47802D34A8C110981C8CFD /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D280D6A48636C8ABFE26C9A4 /* Wispr.app */,
+				D280D6A48636C8ABFE26C9A4 /* Pigeon.app */,
 				C916F7817E58C1F947738625 /* WisprTests.xctest */,
 			);
 			name = Products;
@@ -108,7 +108,7 @@
 				13E14E676CB3D51BAF6A083A /* Sparkle */,
 			);
 			productName = Wispr;
-			productReference = D280D6A48636C8ABFE26C9A4 /* Wispr.app */;
+			productReference = D280D6A48636C8ABFE26C9A4 /* Pigeon.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A306AB12180917225156DE7B /* WisprTests */ = {
@@ -233,7 +233,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.WisprTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wispr.app/Contents/MacOS/Wispr";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
 			};
 			name = Release;
 		};
@@ -246,12 +246,14 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wispr uses your microphone to transcribe speech on this Mac.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pigeon uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.Wispr;
+				PRODUCT_MODULE_NAME = Wispr;
+				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -332,7 +334,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.WisprTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wispr.app/Contents/MacOS/Wispr";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
 			};
 			name = Debug;
 		};
@@ -416,12 +418,14 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wispr uses your microphone to transcribe speech on this Mac.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pigeon uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.Wispr;
+				PRODUCT_MODULE_NAME = Wispr;
+				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
 			};
 			name = Release;

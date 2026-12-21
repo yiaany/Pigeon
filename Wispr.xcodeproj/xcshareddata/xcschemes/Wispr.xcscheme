@@ -17,7 +17,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "8947615248A26DD964DAB9D4"
-               BuildableName = "Wispr.app"
+               BuildableName = "Pigeon.app"
                BlueprintName = "Wispr"
                ReferencedContainer = "container:Wispr.xcodeproj">
             </BuildableReference>
@@ -34,7 +34,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8947615248A26DD964DAB9D4"
-            BuildableName = "Wispr.app"
+            BuildableName = "Pigeon.app"
             BlueprintName = "Wispr"
             ReferencedContainer = "container:Wispr.xcodeproj">
          </BuildableReference>
@@ -70,7 +70,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8947615248A26DD964DAB9D4"
-            BuildableName = "Wispr.app"
+            BuildableName = "Pigeon.app"
             BlueprintName = "Wispr"
             ReferencedContainer = "container:Wispr.xcodeproj">
          </BuildableReference>
@@ -87,7 +87,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8947615248A26DD964DAB9D4"
-            BuildableName = "Wispr.app"
+            BuildableName = "Pigeon.app"
             BlueprintName = "Wispr"
             ReferencedContainer = "container:Wispr.xcodeproj">
          </BuildableReference>

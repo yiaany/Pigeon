@@ -30,6 +30,7 @@ settings:
 targets:
   Wispr:
     type: application
+    productName: Pigeon
     platform: macOS
     sources:
       - path: Sources
@@ -37,8 +38,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.yiaany.Wispr
+        PRODUCT_NAME: Pigeon
+        PRODUCT_MODULE_NAME: Wispr
         INFOPLIST_FILE: Info.plist
-        INFOPLIST_KEY_NSMicrophoneUsageDescription: Wispr uses your microphone to transcribe speech on this Mac.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Pigeon uses your microphone to transcribe speech on this Mac.
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_ENTITLEMENTS: Wispr.entitlements
@@ -57,6 +60,7 @@ targets:
         type: syncedFolder
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: dev.yiaany.WisprTests
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon"
     dependencies:
       - target: Wispr
 schemes:

@@ -2,79 +2,156 @@ import SwiftUI
 
 struct Timeline: View {
     @Bindable var history: History
-    var recent: Bool
+    let recent: Bool
+    let compact: Bool
+    var openHistory: () -> Void = {}
     @State private var clearing = false
-    @State private var copied: String?
+    @State private var searching = false
+    @FocusState private var focused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    private var groups: [(day: Date, entries: [Transcript])] {
+        let calendar = Calendar.current
+        let items = history.rows.prefix(recent && !searching ? 12 : history.rows.count)
+        return Dictionary(grouping: items) { calendar.startOfDay(for: $0.date) }
+            .map { (day: $0.key, entries: $0.value) }.sorted { $0.day > $1.day }
+    }
+
+    private func label(_ day: Date) -> String {
+        if Calendar.current.isDateInToday(day) { return "Today’s dictations" }
+        if Calendar.current.isDateInYesterday(day) { return "Yesterday’s dictations" }
+        return day.formatted(.dateTime.month(.wide).day().year().locale(Locale(identifier: "en_US")))
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if recent { SectionTitle("Recent dictations") }
-            else {
-                HStack {
+        let days = groups
+        LazyVStack(alignment: .leading, spacing: 0) {
+            toolbar(firstDay: days.first?.day ?? Date())
+            if days.isEmpty {
+                VStack(spacing: 12) {
+                    Image(systemName: history.query.isEmpty ? "waveform" : "magnifyingglass").font(.system(size: 24))
+                    Text(history.query.isEmpty ? "Your first dictation will appear here." : "No matching transcripts.")
+                }.foregroundStyle(Color.muted).frame(maxWidth: .infinity, minHeight: 160).surface(.paper)
+            }
+            ForEach(days, id: \.day) { group in
+                if group.day != days.first?.day || searching || !recent {
+                    SectionTitle(label(group.day)).padding(.top, 24).padding(.bottom, 12)
+                }
+                VStack(spacing: 0) {
+                    ForEach(group.entries) { entry in
+                        if entry.id != group.entries.first?.id { Hairline() }
+                        TranscriptRow(entry: entry, compact: compact) { history.delete(entry) }
+                    }
+                }.surface(.paper)
+            }
+            if recent && !searching && history.totals.count > 12 {
+                Button("View all dictations", action: openHistory).padding(.top, 16)
+            } else if history.more && (!recent || searching) {
+                Button("Show more") { history.refresh(limit: history.rows.count + 75) }.padding(.top, 16)
+            }
+        }
+        .onDisappear { history.query = "" }
+        .alert("Delete all transcripts?", isPresented: $clearing) {
+            Button("Delete All", role: .destructive) { history.clear() }
+            Button("Cancel", role: .cancel) {}
+        } message: { Text("This also clears your dictation statistics. You can’t undo this action.") }
+    }
+
+    private func toolbar(firstDay: Date) -> some View {
+        HStack(spacing: 6) {
+            if recent && !searching {
+                SectionTitle(label(firstDay)).lineLimit(1)
+                Spacer(minLength: 0)
+                Button(action: openHistory) {
+                    Label("View history", systemImage: "clock.arrow.circlepath")
+                        .font(.custom("AvenirNext-Medium", size: 12)).padding(.horizontal, 12).frame(height: 32)
+                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.line))
+                }.buttonStyle(PressStyle())
+                IconButton(icon: "magnifyingglass", title: "Search all dictations") {
+                    searching = true
+                }.keyboardShortcut("f", modifiers: .command)
+            } else {
+                HStack(spacing: 9) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Color.muted)
-                    TextField("Search transcripts", text: $history.query).textFieldStyle(.plain)
-                    if !history.query.isEmpty { IconButton(icon: "xmark.circle.fill", title: "Clear search") { history.query = "" } }
+                    TextField("Search all dictations", text: $history.query)
+                        .textFieldStyle(.plain).focused($focused)
+                        .onAppear { focused = searching }
+                        .onExitCommand { endSearch() }
+                    if searching || !history.query.isEmpty {
+                        IconButton(icon: "xmark", title: "Clear search", action: endSearch)
+                    }
+                }.padding(.leading, 13).padding(.trailing, 4).frame(height: 38)
+                    .background(Color.inset, in: RoundedRectangle(cornerRadius: 9))
+                    .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(focused ? Color.muted : .line))
+                if !recent {
                     IconButton(icon: "trash", title: "Delete all transcripts") { clearing = true }
                         .disabled(history.totals.count == 0)
-                }.padding(.horizontal, 12).frame(height: 40).surface()
-            }
-            if history.rows.isEmpty {
-                VStack(spacing: 10) {
-                    Image(systemName: history.query.isEmpty ? "waveform" : "magnifyingglass").font(.system(size: 24))
-                    Text(history.query.isEmpty ? "Your first transcript will appear here." : "No matching transcripts.")
-                }.foregroundStyle(Color.muted).frame(maxWidth: .infinity, minHeight: 140).surface()
-            } else {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(history.rows.prefix(recent ? 12 : history.rows.count).enumerated()), id: \.element.id) { index, entry in
-                        if index == 0 || !Calendar.current.isDate(entry.date, inSameDayAs: history.rows[index - 1].date) {
-                            Text(entry.date, format: .dateTime.weekday(.wide).month(.wide).day().year())
-                                .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.muted).padding(.top, index == 0 ? 0 : 20).padding(.bottom, 6)
-                        }
-                        HStack(alignment: .top, spacing: 14) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(entry.date, format: .dateTime.hour().minute()).monospacedDigit()
-                                Text(entry.app).lineLimit(1).help(entry.app)
-                            }.font(.system(size: 11)).foregroundStyle(Color.muted).frame(width: 72, alignment: .leading)
-                            Text(entry.text).lineSpacing(3).textSelection(.enabled).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
-                            HStack(spacing: 0) {
-                                IconButton(icon: copied == entry.id ? "checkmark" : "doc.on.doc", title: "Copy transcript") {
-                                    NSPasteboard.general.clearContents()
-                                    NSPasteboard.general.setString(entry.text, forType: .string)
-                                    copied = entry.id
-                                }
-                                IconButton(icon: "trash", title: "Delete transcript") { history.delete(entry) }
-                            }.padding(.top, -6)
-                        }.padding(.vertical, 16)
-                        Rectangle().fill(Color.line).frame(height: 1)
-                    }
-                    if history.more && !recent {
-                        Button("Show more") { history.refresh(limit: history.rows.count + 75) }.padding(.top, 16)
-                    }
                 }
             }
-        }.onDisappear { history.query = "" }
-            .task(id: copied) { if copied != nil { try? await Task.sleep(for: .seconds(1)); if !Task.isCancelled { copied = nil } } }
-            .alert("Delete all transcripts?", isPresented: $clearing) {
-                Button("Delete All", role: .destructive) { history.clear() }
-                Button("Cancel", role: .cancel) {}
-            } message: { Text("This also clears your dictation statistics. You can’t undo this action.") }
+        }.frame(height: 40)
+            .padding(.top, recent ? 12 : 0).padding(.bottom, recent ? 4 : 0)
+            .animation(reduce ? nil : .spring(duration: 0.22, bounce: 0), value: searching)
+    }
+
+    private func endSearch() {
+        history.query = ""
+        searching = false
+        focused = false
     }
 }
 
-struct Statistics: View {
-    let totals: Totals
+private struct TranscriptRow: View {
+    let entry: Transcript
+    let compact: Bool
+    let delete: () -> Void
+    @State private var hover = false
+    @State private var copied = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            SectionTitle("All time")
-            metric(totals.words.formatted(), "words dictated")
-            metric(totals.time, "speaking time")
-            metric(totals.wpm.formatted(), "words per minute")
-            metric(totals.count.formatted(), "dictations")
-        }.frame(maxWidth: .infinity, alignment: .leading).padding(20).surface()
-    }
-    private func metric(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.system(size: 22, weight: .medium)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-            Text(label).foregroundStyle(Color.muted).font(.system(size: 12))
+        let show = hover || copied || voiceOver
+        HStack(spacing: compact ? 10 : 16) {
+            Text(Self.timestamp.string(from: entry.date)).font(.custom("AvenirNext-Regular", size: 12))
+                .foregroundStyle(Color.muted).lineLimit(1).frame(width: compact ? 58 : 82, alignment: .leading)
+                .help(entry.app)
+            Text(entry.text).font(.custom("AvenirNext-Regular", size: 14)).lineSpacing(1).textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 2) {
+                IconButton(icon: copied ? "checkmark" : "square.on.square", title: copied ? "Copied" : "Copy transcript", action: copy)
+                IconButton(icon: "trash", title: "Delete transcript", action: delete)
+            }.opacity(show ? 1 : 0).allowsHitTesting(show)
+                .offset(x: show || reduce ? 0 : 4)
+                .animation(.easeOut(duration: 0.14), value: show)
+        }
+        .padding(.horizontal, compact ? 12 : 16).padding(.vertical, 14)
+        .frame(minHeight: 54)
+        .background(hover ? Color.inset : Color.clear).contentShape(Rectangle())
+        .animation(.easeOut(duration: 0.12), value: hover)
+        .onHover { hover = $0 }
+        .contextMenu {
+            Text(entry.app)
+            Button("Copy transcript", action: copy)
+            Button("Delete transcript", role: .destructive, action: delete)
+        }
+        .task(id: copied) {
+            guard copied else { return }
+            do { try await Task.sleep(for: .seconds(1)) } catch { return }
+            copied = false
         }
     }
+
+    private func copy() {
+        NSPasteboard.general.clearContents()
+        copied = NSPasteboard.general.setString(entry.text, forType: .string)
+    }
+
+    private static let timestamp: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "h:mma"
+        formatter.amSymbol = "am"
+        formatter.pmSymbol = "pm"
+        return formatter
+    }()
 }
