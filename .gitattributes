@@ -1,0 +1,5 @@
+# Preserve the original spacing in upstream license texts.
+Sources/ThirdPartyNotices.txt -whitespace
+*.png binary
+*.icns binary
+*.wav binary

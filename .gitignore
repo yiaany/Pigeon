@@ -7,3 +7,10 @@ xcuserdata/
 *.mlmodelc/
 *.xcuserstate
 .impeccable/review/
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile
+.env
+.env.local
