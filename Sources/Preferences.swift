@@ -1,7 +1,9 @@
 import SwiftUI
+import Sparkle
 
 struct Preferences: View {
     @Bindable var engine: Dictation
+    @State private var automatic = AppUpdates.controller?.updater.automaticallyChecksForUpdates ?? true
     @AppStorage("theme") private var theme: Theme = .system
     var body: some View {
         @Bindable var overlay = engine.overlay
@@ -27,6 +29,16 @@ struct Preferences: View {
                     Label("Paste last dictation", systemImage: "doc.on.clipboard")
                     Spacer()
                     ShortcutButton(engine: engine, isPaste: true).disabled(engine.recording)
+                }
+                Divider()
+                HStack {
+                    Label("Automatically check for updates", systemImage: "arrow.triangle.2.circlepath")
+                    Spacer()
+                    Toggle("Automatically check for updates", isOn: $automatic)
+                        .labelsHidden().toggleStyle(.switch).tint(.apricot)
+                        .onChange(of: automatic) { _, value in
+                            AppUpdates.controller?.updater.automaticallyChecksForUpdates = value
+                        }
                 }
             }.padding(20).surface()
             SectionTitle("Recording bar").padding(.top, 6)

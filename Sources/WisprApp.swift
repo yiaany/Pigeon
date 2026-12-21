@@ -1,6 +1,14 @@
 import SwiftUI
 import Sparkle
 
+@MainActor enum AppUpdates {
+    static let controller: SPUStandardUpdaterController? = {
+        guard NSClassFromString("XCTestCase") == nil,
+              ProcessInfo.processInfo.environment["XCTestBundlePath"] == nil else { return nil }
+        return SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+    }()
+}
+
 @main struct PigeonApp: App {
     @State private var dictation: Dictation
 
@@ -14,11 +22,7 @@ import Sparkle
     @AppStorage("theme") private var theme: Theme = .system
     @Environment(\.openWindow) private var openWindow
     @Environment(\.scenePhase) private var phase
-    private let updates: SPUStandardUpdaterController? = {
-        guard Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil,
-              Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil else { return nil }
-        return SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
-    }()
+    private let updates = AppUpdates.controller
 
     var body: some Scene {
         Window("Pigeon", id: "home") {
@@ -46,6 +50,7 @@ import Sparkle
                 if dictation.recording { Button("Cancel Dictation") { dictation.cancel() } }
             }
             Divider()
+            if let updates { Button("Check for Updates…") { updates.checkForUpdates(nil) } }
             Button("Quit Pigeon") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
         }
     }
