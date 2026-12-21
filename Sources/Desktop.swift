@@ -102,12 +102,14 @@ struct Desktop: View {
 
     private var navigation: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 2) {
-                Mark().frame(width: 36, height: 36)
-                if !collapsed {
-                    Text("Pigeon").font(.custom("AvenirNext-Bold", size: 21)).tracking(-0.9).fixedSize()
+            Group {
+                if collapsed {
+                    Mark().frame(width: 36, height: 36)
+                } else {
+                    Image(.wordmark).renderingMode(.template).resizable().scaledToFit()
+                        .foregroundStyle(Color.ink).frame(width: 115).padding(.leading, 9)
                 }
-            }.frame(height: 24).padding(.top, 16).padding(.bottom, 27)
+            }.accessibilityLabel("Pigeon").frame(height: 24).padding(.top, 16).padding(.bottom, 27)
             ForEach(Page.allCases, id: \.self) { item in
                 if item == .preferences { Spacer(); Hairline().padding(.bottom, 6) }
                 Button { page = item } label: {
