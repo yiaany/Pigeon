@@ -16,13 +16,14 @@ import Testing
 
 @MainActor private func renderExamples(output: URL, temp: URL) async throws {
     #expect(NSImage(named: "PigeonMark") != nil)
+    #expect(NSImage(named: "Wordmark") != nil)
     let history = History(directory: temp)
     let engine = Dictation(history: history)
     func snapshot(_ view: some View, _ name: String, _ w: CGFloat, _ h: CGFloat, light: Bool = false, settle: Bool = false) async throws {
         let host = NSHostingView(rootView: view.frame(width: w, height: h))
         host.appearance = NSAppearance(named: light ? .aqua : .darkAqua)
         host.frame = NSRect(x: 0, y: 0, width: w, height: h)
-        let titled = name.hasPrefix("settings")
+        let titled = name.hasPrefix("settings") || name == "showcase"
         let mask: NSWindow.StyleMask = titled ? [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView] : .borderless
         let window = NSWindow(contentRect: host.frame, styleMask: mask, backing: .buffered, defer: false)
         window.appearance = host.appearance
@@ -51,6 +52,7 @@ import Testing
     history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86400), text: "The new keyboard shortcut works in Notes and Mail. I’ll check the last changes before the next build.", app: "Notes", seconds: 9))
     history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86500), text: "Look at the new dictionary layout. The spelling hints work for names and technical terms in the same sentence.", app: "Notes", seconds: 10))
     await history.settle()
+    try await snapshot(Desktop(engine: engine, ready: true, page: .constant(.home), displayName: "Alex"), "showcase", 1120, 718, settle: true)
     try await snapshot(Desktop(engine: engine, ready: false, page: .constant(.home)), "setup", 1032, 666, light: true, settle: true)
     try await snapshot(Desktop(engine: engine, ready: true, page: .constant(.home)), "home", 1350, 850)
     try await snapshot(Desktop(engine: engine, ready: true, page: .constant(.home)), "home-small", 910, 610, light: true)

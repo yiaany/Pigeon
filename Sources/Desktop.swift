@@ -9,6 +9,7 @@ struct Desktop: View {
     let engine: Dictation
     let ready: Bool
     @Binding var page: Page
+    var displayName = NSFullUserName()
     @State private var collapsed = false
     @State private var hovered: Page?
     @State private var privacy = false
@@ -56,7 +57,7 @@ struct Desktop: View {
     }
 
     private var greeting: String {
-        let first = NSFullUserName().split(separator: " ").first.map(String.init) ?? ""
+        let first = displayName.split(separator: " ").first.map(String.init) ?? ""
         let prefix = engine.history.totals.count == 0 ? "Welcome" : "Welcome back"
         return first.isEmpty ? prefix : "\(prefix), \(first)"
     }
