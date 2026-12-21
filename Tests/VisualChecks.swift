@@ -46,11 +46,13 @@ import Testing
         try bitmap.representation(using: .png, properties: [:])?.write(to: output.appending(path: name + ".png"))
     }
     history.add(Term(spelling: "SwiftUI", heard: "swift you eye"))
-    for (index, text) in ["Please review the changes before we release the new version on Friday.", "Посмотри, пожалуйста, как работает запись голоса и вставка текста в приложение.", "Test the onboarding screen in SwiftUI with both appearance settings."].enumerated() {
+    for (index, text) in ["The train leaves tomorrow morning. Envoie le rapport avant vendredi, s’il te plaît.",
+                           "Abre la ventana y apaga la luz.",
+                           "Können wir das Treffen auf Montag verschieben?"].enumerated() {
         history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-Double(index * 1800)), text: text, app: "TextEdit", seconds: 5))
     }
-    history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86400), text: "The new keyboard shortcut works in Notes and Mail. I’ll check the last changes before the next build.", app: "Notes", seconds: 9))
-    history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86500), text: "Look at the new dictionary layout. The spelling hints work for names and technical terms in the same sentence.", app: "Notes", seconds: 10))
+    history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86400), text: "Can we move the meeting to Monday?", app: "Notes", seconds: 9))
+    history.save(Transcript(id: UUID(), date: Date().addingTimeInterval(-86500), text: "Поезд отправляется завтра утром.", app: "Notes", seconds: 10))
     await history.settle()
     try await snapshot(Desktop(engine: engine, ready: true, page: .constant(.home), displayName: "Alex"), "showcase", 1120, 718, settle: true)
     try await snapshot(Desktop(engine: engine, ready: false, page: .constant(.home)), "setup", 1032, 666, light: true, settle: true)
