@@ -1,32 +1,115 @@
-# Pigeon for Mac
+<div align="center">
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/wordmark-light.svg">
+    <img src="Sources/Assets.xcassets/Wordmark.imageset/Wordmark.svg" width="262" alt="Pigeon">
+  </picture>
+  <h3>Hold a key. Speak. Let go to write.</h3>
+  <p>Local dictation for Mac, powered by <a href="https://huggingface.co/Reson8/Rumble-2-Flash">Reson8’s Rumble 2 Flash</a>.<br>Once the model is on your Mac, you can dictate offline.</p>
+  <p>
+    <img src="docs/media/mac.svg" alt="macOS 15+" height="30">
+    <img src="docs/media/chip.svg" alt="Apple silicon" height="30">
+    <img src="docs/media/voice.svg" alt="On-device ASR" height="30">
+    <a href="LICENSE"><img src="docs/media/license.svg" alt="Apache 2.0 license" height="30"></a>
+  </p>
+  <p><a href="https://github.com/yiaany/Pigeon/releases"><b>Releases</b></a>　·　<a href="#first-dictation">Get started</a>　·　<a href="#performance">Benchmarks</a>　·　<a href="CONTRIBUTING.md">Contribute</a></p>
+  <br>
+  <img src="docs/media/pigeon.png" alt="Pigeon in dark mode showing English and Russian dictations, a shortcut and word counts" width="940">
+</div>
 
-Native English-language dictation for Apple Silicon, macOS 15+. After the optional model download, recognition uses local MLX/Metal and Core ML. No accounts or cloud transcription.
+## First dictation
 
-## First use
+1. Open the disk image from [Releases](https://github.com/yiaany/Pigeon/releases) and drag Pigeon into Applications. For development builds, follow the [source build guide](CONTRIBUTING.md#build-on-a-mac).
+2. Open Pigeon, choose **Download model** and allow **Microphone** for recording and **Accessibility** for shortcuts and insertion.
+3. Put the cursor in Notes, hold **fn**, say a sentence and release. Try tapping **fn** once to keep recording hands-free.
 
-Open Pigeon, choose **Download model**, and allow Microphone and Accessibility for Pigeon. If another app or macOS Dictation owns Fn, change the shortcut in Settings. Keep Pigeon running in the menu bar.
+<div align="center">
 
-- In **Settings → Dictation shortcut**, click the key, press your shortcut and release it to save. Hold modifiers first if needed, then press two or more keys together in any order. You can also use modifiers alone, a modifier with one key, or a single F-key. When using a multi-key shortcut, press its regular keys within 200 ms of one another. Their individual inputs may be delayed until release or that deadline. **Esc** cancels editing. The reset arrow restores **fn**. Choose an unused shortcut because it applies across apps.
-- Hold **fn** (or your shortcut) to talk, then release to finish. Tap once or twice to start hands-free, then tap again to finish. **Esc** cancels. Undo is available for six seconds.
-- Hold the shortcut for a compact live meter. Hover over it or use hands-free to reveal Cancel and Finish. Drag the waveform to the left, bottom or right edge. During a drag, Esc restores the previous position. The edge is remembered across launches.
-- Settings → Recording bar lets you choose the edge and enable optional start and stop sounds. The real start cue waits for the first measured audio buffer. Run `swift Tools/Cues.swift` to regenerate the two original sounds.
-- Start dictating in a text field. Pigeon checks the focused window and field with Accessibility, then sends a single paste to that app. When the destination changes, use History to copy the transcript. The Dictate button inside Pigeon records directly to History.
-- Dictionary entries provide spelling hints. “Heard as” is an exact, case-insensitive phrase replacement. Up to 40 recent spellings and 10 identifier-like words preceding the caret are considered for the local prompt. No nearby text is stored in history.
+| What you want to do | Default shortcut |
+| :--- | :--- |
+| Talk while holding a key | Hold <kbd>fn</kbd> |
+| Start or finish hands-free dictation | Tap <kbd>fn</kbd> |
+| Cancel and keep a six-second undo window | <kbd>Esc</kbd> |
+| Paste the last saved dictation again | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>V</kbd> |
+| Open Settings | <kbd>⌘</kbd> <kbd>,</kbd> |
 
-Text, statistics and dictionary entries live in `~/Library/Application Support/dev.yiaany.Wispr/history.sqlite`. Audio is held in memory. The separately downloaded `Rumble-8bit-v1` folder contains [Rumble 2 Flash 8-bit](https://huggingface.co/TypeWhisper/Rumble-2-Flash-8bit) (Reson8, TypeWhisper conversion, Apache 2.0) and [Silero VAD Core ML](https://huggingface.co/FluidInference/silero-vad-coreml) (FluidInference conversion). Model revisions and hashes are pinned in `ModelFiles.swift`.
+</div>
 
-## Desktop
+<details>
+<summary><b>Make the shortcuts yours</b></summary>
 
-Home groups dictations by day. Hover over a transcript to copy or delete it. The search button searches all transcripts. Insights shows all-time totals and word counts by app. Use Dictionary to manage spellings and replacements, and Style to adjust digits, filler words and repetitions. The Style example updates as you change each option.
+In Settings, click the pencil next to either action. Hold the keys together, then let go to save. Press Esc to cancel. If macOS already uses the Globe key, try Right Option or a combination you rarely type.
 
-Use Control–Command–S to collapse the sidebar and Command–Comma to open Settings. Choose System, Light or Dark in Settings, or use the sun or moon in the title bar to switch directly.
+For a chord like A + S, press the keys within 200 ms of each other. Press modifiers first. A single letter assigned globally stops typing that letter while Pigeon is running. Pigeon asks before saving that choice.
 
-## Development
+<p align="center"><img src="docs/media/settings.png" width="760" alt="Separate recording and paste shortcuts, automatic update checks, bar placement and sound preferences"></p>
+</details>
 
-Open `Wispr.xcodeproj` in Xcode with Swift 6.2+ and the Metal Toolchain. Select your Apple Development team for both targets and use the shared Wispr scheme. `project.yml` is the XcodeGen source of truth. The folders are synchronized, so adding Swift files does not require regeneration. Dependencies are locked; the MLX Audio fork reads the stop IDs from the tokenizer. The app uses hardened runtime and requires consistent signing of embedded frameworks. Sparkle stays inactive until an appcast URL and public signing key are configured. Distribution outside development machines requires Developer ID signing and notarization.
+## A few things to try
 
-The test suite uses a disposable database and private pasteboard. To include real inference in tests, `zsh Tools/Fixtures.zsh` prepares a verified model and synthetic English, Russian and mixed-language speech under `.build` using macOS voices and FFmpeg. Use Product → Test. Synthetic clips exercise the pipeline, not general recognition quality or microphone latency. Check physical Fn behavior and target apps manually, including browser, IDE, terminal, switching windows, and Bluetooth changes.
+**Switch languages mid-sentence.** Say “Пожалуйста, открой SwiftUI и проверь настройки приложения.” Add `SwiftUI` to Dictionary with `Swift UI` under **Heard as** to keep the spelling consistent.
 
-For the OpenCode insertion regression, use an unsent draft with the caret between two words. Dictate twice and verify both phrases appear once, in order, at the caret. Undo each paste and check that the original draft and clipboard survive. An Accessibility setter returning success is not evidence that a web editor actually took the text.
+**Change your mind about a sentence.** In Style, choose whether to keep fillers and repeated words. Turn on digits if you want “three copies” to come out as “3 copies”.
 
-The app builds as `Pigeon.app`. Keep the existing bundle identifier and support folder so older settings, models and history remain available. To regenerate the Dock icon, run `swift Tools/Icon.swift` followed by `iconutil -c icns .build/Pigeon.iconset -o Sources/Pigeon.icns`.
+**Move between apps.** Dictate a reply in Mail, then paste it into a note with **⌃⌥V**. The shortcut uses your newest saved transcript even if History is filtered. Deleting that entry makes the previous one the newest.
+
+**Keep the cursor in sight.** Drag the recording bar to the left, right or bottom edge. Pigeon remembers its position. Start and stop sounds are optional.
+
+<details>
+<summary><b>What stays on my Mac?</b></summary>
+
+Pigeon processes audio in memory and keeps transcripts, word counts and dictionary entries in a local database. You can delete individual transcripts or clear History. If focus changes before insertion, recover the text from History.
+
+To help with identifiers, Pigeon can read up to 240 characters before the cursor in supported fields. It skips recognized secure fields. Insertion temporarily uses the macOS clipboard and attempts to restore its previous contents. Clipboard managers may retain pasted text.
+
+The initial model download contacts Hugging Face. Automatic checks contact GitHub for a signed update feed about once an hour while Pigeon is running. Turn them off in Settings or use **Check for Updates** from the menu.
+
+</details>
+
+<h2 align="center" id="performance">Performance</h2>
+
+<p align="center">
+  <img src="docs/media/benchmarks.svg" width="880" alt="M5 MacBook Air, 16 GB. Median release-to-save latency 127, 199 and 206 ms for three clip lengths. Peak memory 1,120 MiB.">
+</p>
+
+<details>
+<summary><b>See the measurements and their limits</b></summary>
+
+We ran 100 sequential dictations in an isolated optimized build on a **MacBook Air with Apple M5 and 16 GB of unified memory**. The model stayed loaded throughout. All 100 reached a temporary History database.
+
+| Synthetic clip | Runs | Median | 95th percentile |
+| :--- | ---: | ---: | ---: |
+| Russian · 1.45 s | 50 | 127 ms | 158 ms |
+| Russian + English · 4.29 s | 25 | 199 ms | 219 ms |
+| Russian · 5.19 s | 25 | 206 ms | 261 ms |
+
+The clock started at a simulated hotkey release and stopped after the transcript reached History. Ten short clips played at real-time speed, with a median of 126 ms. The rest were fed faster than real time. Microphone latency, physical keyboard events and insertion into a second app were outside the measurement.
+
+| Process footprint | Earlier build | Optimized build |
+| :--- | ---: | ---: |
+| Before loading the model | 32 MiB | 31 MiB |
+| Idle with model loaded | 778 MiB | 769 MiB |
+| Median during the run | 903 MiB | 910 MiB |
+| Peak during the run | 1,522 MiB | 1,120 MiB |
+| Settled after the last dictation | 867 MiB | 860 MiB |
+
+Idle CPU stayed below 0.1% of one core over the measured interval. Six paired launches with warm system caches took a median of 328 ms before optimization and 253 ms after. Those are fresh processes with cached resources. We did not establish a repeatable cold-boot time.
+
+See [measurement notes](docs/BENCHMARKS.md) for the test setup and caveats.
+
+</details>
+
+<details>
+<summary><b>How does this compare with Wispr Flow?</b></summary>
+
+Wispr reports a [latency budget under 700 ms](https://wisprflow.ai/canto-1-results) from the end of speech to visible text, including network, formatting and operating system time. It also reports a 54% reduction in the share of desktop dictations taking longer than one second after introducing Canto 1.
+
+Pigeon’s 127 ms figure measures a shorter path and a specific clip. A speed ratio would be misleading. Wispr’s [Mac requirements](https://docs.wisprflow.ai/articles/1036674442-supported-devices-and-system-requirements) recommend 8 GB of system RAM. We found no matching published process-memory, idle CPU or startup measurements on this hardware.
+
+</details>
+
+## Credits
+
+[Reson8](https://huggingface.co/Reson8) created [Rumble 2 Flash](https://huggingface.co/Reson8/Rumble-2-Flash). Pigeon runs [TypeWhisper’s 8-bit conversion](https://huggingface.co/TypeWhisper/Rumble-2-Flash-8bit) with [MLX](https://github.com/ml-explore/mlx-swift) and [MLX Audio](https://github.com/TypeWhisper/mlx-audio-swift). [Silero VAD](https://github.com/snakers4/silero-vad) detects speech through [FluidInference’s Core ML conversion](https://huggingface.co/FluidInference/silero-vad-coreml).
+
+<p align="center"><a href="LICENSE">Apache 2.0</a>　·　<a href="Sources/ThirdPartyNotices.txt">Third-party notices</a>　·　<a href="https://github.com/yiaany/Pigeon/issues">Report an issue</a></p>

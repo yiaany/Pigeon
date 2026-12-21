@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32">
+  <rect width="120" height="32" rx="9" fill="#e9daf8"/>
+  <g fill="none" stroke="#3f244e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="m20 8 7 3v5q0 4-7 8-7-4-7-8v-5zM17 16l2 2 4-4"/></g>
+  <text x="36" y="20.5" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#3f244e">Apache 2.0</text>
+</svg>

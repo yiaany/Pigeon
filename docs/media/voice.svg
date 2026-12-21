@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="32" viewBox="0 0 142 32">
+  <rect width="142" height="32" rx="9" fill="#ffd298"/>
+  <g fill="none" stroke="#23211e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 14v4m4-8v12m4-9v6m4-11v16m4-11v6"/></g>
+  <text x="36" y="20.5" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#23211e">On-device ASR</text>
+</svg>

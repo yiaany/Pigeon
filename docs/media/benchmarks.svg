@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" role="img" aria-labelledby="t d">
+  <title id="t">Pigeon on a 16 GB M5 MacBook Air</title>
+  <desc id="d">Median time from a simulated key release to saved text was 127 milliseconds for short Russian clips, 199 for mixed clips, and 206 for longer Russian clips. Peak process footprint was 1,120 MiB.</desc>
+  <rect width="880" height="304" rx="24" fill="#201f1f"/>
+  <g font-family="system-ui, sans-serif" fill="#f7f4ec">
+    <g font-size="12" font-weight="600" letter-spacing="1.6" fill="#bdb9b2">
+      <text x="34" y="39">RELEASE TO SAVED TEXT · MEDIAN</text>
+      <text x="616" y="39">PEAK MEMORY</text>
+    </g>
+    <path d="M580 28V228M34 244H846" stroke="#474646"/>
+    <g font-size="15">
+      <text x="34" y="88">1.45 s · RU</text>
+      <text x="34" y="144">4.29 s · RU + EN</text>
+      <text x="34" y="200">5.19 s · RU</text>
+    </g>
+    <g fill="#383636">
+      <rect x="178" y="74" width="272" height="17" rx="8.5"/>
+      <rect x="178" y="130" width="272" height="17" rx="8.5"/>
+      <rect x="178" y="186" width="272" height="17" rx="8.5"/>
+    </g>
+    <g fill="#ffc17f">
+      <rect x="178" y="74" width="138.2" height="17" rx="8.5"/>
+      <rect x="178" y="130" width="216.5" height="17" rx="8.5"/>
+      <rect x="178" y="186" width="224.1" height="17" rx="8.5"/>
+    </g>
+    <g font-size="17" font-weight="600" text-anchor="end">
+      <text x="542" y="89">127 ms</text>
+      <text x="542" y="145">199 ms</text>
+      <text x="542" y="201">206 ms</text>
+    </g>
+    <text x="612" y="116" font-size="54" font-weight="600" letter-spacing="-2">1,120<tspan font-size="20" letter-spacing="0" dx="9">MiB</tspan></text>
+    <text x="616" y="157" font-size="15" fill="#dac3eb">26% below the first run</text>
+    <text x="616" y="199" font-size="15" fill="#bdb9b2">769 MiB at rest</text>
+    <g fill="#cbc7c0" font-size="14">
+      <text x="34" y="278">MacBook Air  ·  Apple M5  ·  16 GB</text>
+      <text x="846" y="278" text-anchor="end">100 synthetic dictations  ·  1 model load</text>
+    </g>
+  </g>
+</svg>
