@@ -27,8 +27,36 @@ struct Trigger {
     mutating func lock(at time: Double) { down = nil; lockedAt = time }
 }
 
+struct ShortcutRouter {
+    enum Target { case dictation, paste }
+    private var dictation = ShortcutMatcher()
+    private var paste = ShortcutMatcher()
+
+    mutating func expire() { dictation.expire(); paste.expire() }
+
+    mutating func receive(_ type: CGEventType, code: Int64, flags: CGEventFlags, repeating: Bool,
+                          binding: Shortcut?, pasteBinding: Shortcut?) -> (Target, ShortcutMatcher.Response) {
+        // Only advance candidates that matched every buffered key.
+        let continuing = dictation.waiting || paste.waiting
+        var d = ShortcutMatcher.Response.pass
+        var p = ShortcutMatcher.Response.pass
+        if let binding, !continuing || dictation.waiting || type != .keyDown {
+            d = dictation.receive(type, code: code, flags: flags, repeating: repeating, shortcut: binding)
+        }
+        if let pasteBinding, !continuing || paste.waiting || type != .keyDown {
+            p = paste.receive(type, code: code, flags: flags, repeating: repeating, shortcut: pasteBinding)
+        }
+        if p == .press || p == .release || p == .swallow { return (.paste, p) }
+        if d != .pass { return (.dictation, d) }
+        return (.paste, p)
+    }
+}
+
 @MainActor final class Hotkey {
-    var shortcut = Shortcut.fn { didSet { flush(); matcher = ShortcutMatcher() } }
+    var shortcut = Shortcut.fn { didSet { flush(); matcher = ShortcutRouter() } }
+    var pasteShortcut: Shortcut? { didSet { flush(); matcher = ShortcutRouter() } }
+    var canDictate = false
+    var pasteLast: () -> Void = {}
     var trigger = Trigger()
     var handle: (Trigger.Action) -> Void = { _ in }
     var cancel: () -> Void = {}
@@ -37,7 +65,7 @@ struct Trigger {
     var canCancel = false
     private var port: CFMachPort?
     var capturing = false { didSet { if capturing { flush() } } }
-    private var matcher = ShortcutMatcher()
+    private var matcher = ShortcutRouter()
 
     // Only delay potential members of a multi-key shortcut. A regular tap
     // is forwarded on key-up, an unrelated key or the short chord deadline.
@@ -92,7 +120,7 @@ struct Trigger {
     private func receive(_ type: CGEventType, _ event: CGEvent, _ proxy: CGEventTapProxy) -> Bool {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             flush()
-            matcher = ShortcutMatcher()
+            matcher = ShortcutRouter()
             if let port { CGEvent.tapEnable(tap: port, enable: true) }
             if trigger.down != nil { trigger.lock(at: ProcessInfo.processInfo.systemUptime); lock() }
             return false
@@ -110,8 +138,9 @@ struct Trigger {
             DispatchQueue.main.async { self.cancel() }
             return true
         }
-        let response = matcher.receive(type, code: code, flags: event.flags,
-            repeating: event.getIntegerValueField(.keyboardEventAutorepeat) != 0, shortcut: shortcut)
+        let (target, response) = matcher.receive(type, code: code, flags: event.flags,
+            repeating: event.getIntegerValueField(.keyboardEventAutorepeat) != 0,
+            binding: canDictate ? shortcut : nil, pasteBinding: pasteShortcut)
         if response == .deferKey { return buffer(event) }
         if response == .pass {
             guard !buffered.isEmpty else { return false }
@@ -121,6 +150,10 @@ struct Trigger {
         }
         if response == .press { flush(discard: true) }
         if response == .swallow { return true }
+        if target == .paste {
+            if response == .press { DispatchQueue.main.async { self.pasteLast() } }
+            return type != .flagsChanged || (pasteShortcut?.modifiersOnly == true && pasteShortcut?.code != nil)
+        }
         let pressed = response == .press
         let wasLocked = trigger.lockedAt != nil
         if let action = pressed ? trigger.press(time) : trigger.release(time) {

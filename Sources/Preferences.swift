@@ -22,6 +22,12 @@ struct Preferences: View {
                     Spacer()
                     ShortcutButton(engine: engine).disabled(engine.recording)
                 }
+                Divider()
+                HStack {
+                    Label("Paste last dictation", systemImage: "doc.on.clipboard")
+                    Spacer()
+                    ShortcutButton(engine: engine, isPaste: true).disabled(engine.recording)
+                }
             }.padding(20).surface()
             SectionTitle("Recording bar").padding(.top, 6)
             VStack(spacing: 14) {

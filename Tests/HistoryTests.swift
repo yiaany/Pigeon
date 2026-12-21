@@ -36,3 +36,20 @@ import Testing
     await history.settle()
     #expect(await history.appUsage().isEmpty)
 }
+
+@MainActor @Test func pasteLastUsesNewestSurvivingTranscriptAcrossSearchAndRestart() throws {
+    let dir = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let history = History(directory: dir)
+    let now = Date()
+    let recent = Transcript(id: UUID(), date: now, text: "new", app: "Notes", seconds: 2)
+    history.save(recent)
+    history.save(Transcript(id: UUID(), date: now.addingTimeInterval(-10), text: "old", app: "Mail", seconds: 1))
+    history.query = "old"
+    #expect(try history.latestText() == "new")
+    #expect(try History(directory: dir).latestText() == "new")
+    history.delete(recent)
+    #expect(try history.latestText() == "old")
+    history.clear()
+    #expect(try history.latestText() == nil)
+}

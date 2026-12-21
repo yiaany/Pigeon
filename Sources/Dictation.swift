@@ -24,6 +24,13 @@ import Observation
     var shortcut: Shortcut {
         didSet { hotkey.shortcut = shortcut; shortcut.save(to: .standard) }
     }
+    var pasteShortcut: Shortcut? {
+        didSet {
+            hotkey.pasteShortcut = pasteShortcut
+            if let pasteShortcut { pasteShortcut.save(to: .standard, forKey: "pasteShortcut") }
+            else { UserDefaults.standard.set(Data(), forKey: "pasteShortcut") }
+        }
+    }
     var style: DictationStyle {
         didSet {
             let defaults = UserDefaults.standard
@@ -35,9 +42,13 @@ import Observation
     init(history: History = History()) {
         self.history = history
         let defaults = UserDefaults.standard
-        shortcut = Shortcut.load(from: defaults)
+        let binding = Shortcut.load(from: defaults)
+        shortcut = binding
+        pasteShortcut = Shortcut.loadPaste(from: defaults, avoiding: binding)
         style = .init(digits: !defaults.bool(forKey: "spellNumbers"), fillers: defaults.bool(forKey: "fillers"), repeats: defaults.bool(forKey: "repeats"))
         hotkey.shortcut = shortcut
+        hotkey.pasteShortcut = pasteShortcut
+        hotkey.pasteLast = { [weak self] in self?.pasteLast() }
         hotkey.handle = { [weak self] action in
             switch action { case .begin: self?.begin(); case .finish: self?.finish() }
         }
@@ -59,7 +70,8 @@ import Observation
     func refreshPermissions() {
         microphone = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
         access = AXIsProcessTrusted()
-        if access && microphone && model == .ready { listeningForKey = hotkey.install() }
+        listeningForKey = access && hotkey.install()
+        hotkey.canDictate = microphone && model == .ready && listeningForKey
     }
     func allowMic() async {
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
@@ -100,6 +112,25 @@ import Observation
                 refreshPermissions()
             } catch { model = Task.isCancelled ? .missing : .failed(error.localizedDescription) }
         }
+    }
+
+    private var pasting = false
+    private func pasteLast() {
+        guard !pasting, !recording, processing.isEmpty else { return }
+        guard let target = Destination.capture() else {
+            notice("Focus a text field to paste.")
+            return
+        }
+        do {
+            guard let text = try history.latestText() else { notice("No dictations in History."); return }
+            pasting = true
+            Task {
+                defer { pasting = false }
+                if !(await Insertion.send(text, to: target)), !recording, processing.isEmpty {
+                    notice("Couldn’t paste. Copy from History.")
+                }
+            }
+        } catch { notice("Couldn’t read History.") }
     }
 
     func toggle() {

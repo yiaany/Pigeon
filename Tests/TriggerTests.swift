@@ -26,7 +26,7 @@ import Testing
     #expect(capture.receive(.keyUp, code: 2, flags: []) == .save(binding))
     capture = ShortcutCapture()
     #expect(capture.receive(.keyDown, code: 2, flags: [], character: "d") == .waiting)
-    #expect(capture.receive(.keyUp, code: 2, flags: []) == .waiting)
+    #expect(capture.receive(.keyUp, code: 2, flags: []) == .save(Shortcut(code: 2, flags: [], key: "D")))
     #expect(capture.receive(.keyDown, code: 53, flags: []) == .cancel)
 }
 
@@ -153,4 +153,44 @@ import Testing
     #expect(send(.keyDown, 0) == .deferKey)
     matcher.expire()
     #expect(send(.keyDown, 1) == .deferKey)
+}
+
+@Test func pasteFiresOnceForOneTwoOrThreeKeys() {
+    for n in 1...3 {
+        let keys = Array([Int64(0), 1, 2].prefix(n))
+        let shortcut = Shortcut(code: 0, flags: [], key: "A", additionalCodes: Array(keys.dropFirst()))
+        var router = ShortcutRouter()
+        var hits = 0
+        func send(_ type: CGEventType, _ code: Int64, repeatKey: Bool = false) {
+            let (action, response) = router.receive(type, code: code, flags: [], repeating: repeatKey,
+                binding: .fn, pasteBinding: shortcut)
+            if response == .press {
+                #expect(action == .paste)
+                hits += 1
+            }
+        }
+        for code in keys.reversed() { send(.keyDown, code) }
+        send(.keyDown, 0, repeatKey: true)
+        for code in keys { send(.keyUp, code) }
+        #expect(hits == 1)
+        #expect(shortcut.takesOverTyping == (n == 1))
+    }
+}
+
+@Test func pasteShortcutPersistenceAndCollisions() throws {
+    let name = UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: name))
+    defer { defaults.removePersistentDomain(forName: name) }
+    #expect(Shortcut.loadPaste(from: defaults, avoiding: .fn) == .paste)
+    #expect(Shortcut.loadPaste(from: defaults, avoiding: .paste) == nil)
+    let pair = Shortcut(code: 0, flags: [], key: "A + S", additionalCodes: [1])
+    pair.save(to: defaults, forKey: "pasteShortcut")
+    #expect(Shortcut.loadPaste(from: defaults, avoiding: .fn) == pair)
+    #expect(Shortcut.load(from: defaults) == .fn)
+    #expect(pair.conflicts(with: Shortcut(code: 1, flags: [], key: "S")))
+    #expect(pair.conflicts(with: Shortcut(code: 1, flags: [], key: "S + A", additionalCodes: [0])))
+    #expect(!pair.conflicts(with: .paste))
+    #expect(Shortcut.paste.conflicts(with: Shortcut(code: 61, flags: .maskAlternate)))
+    defaults.set(Data(), forKey: "pasteShortcut")
+    #expect(Shortcut.loadPaste(from: defaults, avoiding: .fn) == nil)
 }

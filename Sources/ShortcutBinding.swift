@@ -18,6 +18,18 @@ struct Shortcut: Codable, Equatable {
         self.key = key
     }
 
+    static let paste = Shortcut(code: 9, flags: [.maskControl, .maskAlternate], key: "V")
+    var takesOverTyping: Bool {
+        !modifiersOnly && flags.isEmpty && codes.count == 1 && !Self.functionKeys.contains(codes[0])
+    }
+
+    func conflicts(with other: Shortcut) -> Bool {
+        if modifiersOnly && other.modifiersOnly && flags == other.flags { return code == other.code }
+        if modifiersOnly { return other.flags.isSuperset(of: flags) }
+        if other.modifiersOnly { return flags.isSuperset(of: other.flags) }
+        return flags == other.flags && (Set(codes).isSubset(of: other.codes) || Set(other.codes).isSubset(of: codes))
+    }
+
     static let fn = Shortcut(code: 63, flags: .maskSecondaryFn)
     static let modifier: [Int64: CGEventFlags] = [
         54: .maskCommand, 55: .maskCommand, 56: .maskShift, 60: .maskShift,
@@ -48,8 +60,16 @@ struct Shortcut: Codable, Equatable {
             .trimmingCharacters(in: .whitespaces)
     }
 
-    func save(to defaults: UserDefaults) {
-        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: "shortcut") }
+    func save(to defaults: UserDefaults, forKey name: String = "shortcut") {
+        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: name) }
+    }
+
+    static func loadPaste(from defaults: UserDefaults, avoiding dictation: Shortcut) -> Shortcut? {
+        if let data = defaults.data(forKey: "pasteShortcut") {
+            guard let saved = try? JSONDecoder().decode(Self.self, from: data), !saved.conflicts(with: dictation) else { return nil }
+            return saved
+        }
+        return paste.conflicts(with: dictation) ? nil : paste
     }
 
     static func load(from defaults: UserDefaults) -> Shortcut {
@@ -77,11 +97,6 @@ struct ShortcutCapture {
         let mask = Shortcut.normalized(flags, for: code)
         if type == .keyUp {
             guard keys.contains(where: { $0.code == code }), let candidate else { return .waiting }
-            if keys.count == 1 && candidate.flags.isEmpty && !Shortcut.functionKeys.contains(code) {
-                self = ShortcutCapture()
-                prompt = "Hold two keys or add a modifier"
-                return .waiting
-            }
             return .save(candidate)
         }
         if type == .flagsChanged {
@@ -114,6 +129,7 @@ struct ShortcutMatcher {
     private var swallowed = Set<Int64>()
     private var pending = Set<Int64>()
 
+    var waiting: Bool { !pending.isEmpty }
     mutating func expire() { pending.removeAll() }
 
     mutating func receive(_ type: CGEventType, code: Int64, flags: CGEventFlags,

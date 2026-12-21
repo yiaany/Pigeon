@@ -92,7 +92,7 @@ struct Desktop: View {
             }
             IconButton(icon: "keyboard", title: "Keyboard shortcuts") { shortcuts.toggle() }
                 .popover(isPresented: $shortcuts) {
-                    ShortcutGuide(shortcut: engine.shortcut).padding(22).frame(width: 322)
+                    ShortcutGuide(shortcut: engine.shortcut, paste: engine.pasteShortcut).padding(22).frame(width: 322)
                 }
             IconButton(icon: "person.crop.circle", title: "My activity") { page = .insights }
         }
@@ -107,7 +107,7 @@ struct Desktop: View {
                     Mark().frame(width: 36, height: 36)
                 } else {
                     Image(.wordmark).renderingMode(.template).resizable().scaledToFit()
-                        .foregroundStyle(Color.ink).frame(width: 115).padding(.leading, 9)
+                        .foregroundStyle(Color.ink).frame(width: 116, height: 34).padding(.leading, 9)
                 }
             }.accessibilityLabel("Pigeon").frame(height: 24).padding(.top, 16).padding(.bottom, 27)
             ForEach(Page.allCases, id: \.self) { item in
@@ -154,19 +154,21 @@ struct Desktop: View {
         case .dictionary: DictionaryView(history: engine.history)
         case .style: StyleView(engine: engine)
         case .preferences: Preferences(engine: engine)
-        case .help: ShortcutGuide(shortcut: engine.shortcut).padding(24).surface()
+        case .help: ShortcutGuide(shortcut: engine.shortcut, paste: engine.pasteShortcut).padding(24).surface()
         }
     }
 }
 
 struct ShortcutGuide: View {
     let shortcut: Shortcut
+    let paste: Shortcut?
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
             SectionTitle("How to dictate")
             HStack { Keycap(key: shortcut.label); Text("Hold to talk, release to insert.") }
             Text("Tap once or twice to go hands-free. Tap again to finish.").lineSpacing(3)
             Hairline()
+            if let paste { HStack { Keycap(key: paste.label); Text("Paste last dictation") } }
             HStack { Keycap(key: "esc"); Text("Cancel dictation") }
             Text("Change the dictation shortcut in Settings.")
                 .foregroundStyle(Color.muted).lineSpacing(3)

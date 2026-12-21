@@ -58,6 +58,12 @@ struct Totals: FetchableRecord, Decodable {
         guard let queue else { issue = "History is unavailable. Restart Pigeon to try again."; return }
         do { try queue.write(change); refresh() } catch { issue = error.localizedDescription }
     }
+    func latestText() throws -> String? {
+        guard let queue else { throw WisprError.message("History is unavailable.") }
+        return try queue.read { db in
+            try String.fetchOne(db, sql: "SELECT text FROM transcript ORDER BY date DESC, rowid DESC LIMIT 1")
+        }
+    }
     func save(_ entry: Transcript) { write { try entry.insert($0) } }
     func delete(_ entry: Transcript) { write { _ = try entry.delete($0) } }
     func clear() { write { _ = try Transcript.deleteAll($0) } }
