@@ -23,7 +23,7 @@ if [[ -n "${NOTARY_PROFILE:-}" ]]; then
   xcrun stapler staple "$stage/$base.dmg"
   xcrun stapler validate "$stage/$base.dmg"
 else
-  echo "Local preview only. No Apple notarization profile supplied." >&2
+  echo "No Apple notarization. Disclose the Gatekeeper warning in release notes." >&2
 fi
 cp "docs/releases/$version.html" "$stage/$base.html"
 "$sparkle/generate_appcast" --account "$account" --embed-release-notes \

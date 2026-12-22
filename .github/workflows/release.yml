@@ -1,0 +1,87 @@
+name: Publish Pigeon
+run-name: Publish Pigeon ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Signed draft tag (vMAJOR.MINOR.PATCH)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pigeon-stable-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'yiaany/Pigeon'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Fetch the signed draft for this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          api="repos/$GITHUB_REPOSITORY/releases"
+          gh api "$api" --paginate --slurp | jq 'add' > releases.json
+          jq -e --arg tag "$TAG" --arg commit "$GITHUB_SHA" '
+            map(select(.tag_name == $tag and .draft and .target_commitish == $commit))
+            | select(length == 1) | .[0]' releases.json > draft.json
+          jq -e --arg dmg "Pigeon-${TAG#v}-arm64.dmg" '
+            (.assets | map(.name) | sort) == ([$dmg, "SHA256SUMS", "appcast.xml"] | sort)
+            and all(.assets[]; .state == "uploaded")' draft.json
+          mkdir assets
+          while read -r id name; do
+            gh api "$api/assets/$id" -H 'Accept: application/octet-stream' > "assets/$name"
+          done < <(jq -r '.assets[] | [.id, .name] | @tsv' draft.json)
+
+      - name: Verify the DMG, feed signature and update order
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if jq -e 'any(.[]; .draft == false and .prerelease == false)' releases.json >/dev/null; then
+            gh release download --pattern appcast.xml --dir previous
+            args=(--previous previous/appcast.xml)
+          fi
+          python3 Tools/verify_release.py assets "$TAG" "${args[@]}"
+
+      - name: Publish the verified release as Latest
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases/$(jq -r .id draft.json)"
+          gh api "$api" > current.json
+          jq -e --slurpfile original draft.json '
+            def files: .assets | map({id,name,digest,size,updated_at}) | sort_by(.id);
+            .draft and .tag_name == $original[0].tag_name and
+            .target_commitish == $original[0].target_commitish and
+            (files) == ($original[0] | files)' current.json
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" |
+            jq -e --arg ref "refs/tags/$TAG" 'all(.[]; .ref != $ref)'
+          gh api "$api" --method PATCH -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+            -F draft=false -F prerelease=false -f make_latest=true --jq .html_url
+
+      - name: Check the public update channel
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/$GITHUB_REPOSITORY/releases"
+          curl -fsSL --retry 5 --retry-all-errors "$base/latest/download/appcast.xml" -o public.xml
+          cmp assets/appcast.xml public.xml
+          url="$base/download/$TAG/Pigeon-${TAG#v}-arm64.dmg"
+          curl -fsSL --retry 5 --retry-all-errors "$url" -o public.dmg
+          cmp "assets/Pigeon-${TAG#v}-arm64.dmg" public.dmg
+          echo "[Download Pigeon $TAG]($url)" >> "$GITHUB_STEP_SUMMARY"

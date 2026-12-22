@@ -1,23 +1,37 @@
-# Shipping a Pigeon release
+# Publishing Pigeon
 
-Pigeon checks the stable GitHub release for a signed `appcast.xml`. The disk image and feed travel together. An ordinary source tag or a release without the feed cannot deliver an update.
+The release Mac builds and signs the app, disk image update and Sparkle feed. [GitHub Actions](../.github/workflows/release.yml) checks the signed draft, publishes it as Latest and downloads the public files for verification. The signing key stays in the Mac’s Keychain.
 
-1. Bump the marketing version and increment the integer build number in `project.yml` and the Xcode project. Sparkle compares build numbers. Keep the bundle identifier and update key stable.
-2. Add a short user-facing entry in `docs/releases/<version>.html` and update the changelog. Resolve packages under `.build`, run `sh Tools/Notices.sh`, review license changes, and run the tests with speech fixtures.
-3. Archive the Wispr scheme and export Pigeon.app with **Developer ID Application** signing and hardened runtime. Verify the nested Sparkle helpers. Use a Developer ID export for public distribution. Apple Development builds are local previews.
-4. The release Mac needs the matching Sparkle identity under the Keychain account `dev.yiaany.Pigeon` and an Apple notarytool Keychain profile. Check the public key against `SUPublicEDKey`. Never generate a replacement for a routine release. Keep a secure backup outside this repository.
-5. Build the disk image from the project root.
+## Prepare a version
+
+1. Bump `MARKETING_VERSION` and increment `CURRENT_PROJECT_VERSION` in `project.yml`. Run `xcodegen generate` and review the project diff. Keep the existing app identifier for continuity with local installs.
+2. Update the changelog and README download links. Create `docs/releases/<version>.md` for GitHub and `docs/releases/<version>.html` for the update dialog. Use the versioned download link near the top. Disclose the actual signing and notarization status.
+3. [Run the tests](../CONTRIBUTING.md#check-your-work) including the speech samples. Run `sh Tools/Notices.sh` after dependency changes and review the licenses. Push the reviewed commit to main.
+4. Use the original signing Mac or restore the existing Sparkle key for account `dev.yiaany.Pigeon` from your secure backup. Never commit or upload a private key. Changing this key breaks the update path for existing installations.
+
+## Build and inspect
+
+Use Xcode with the Metal Toolchain. Accept the reviewed MLX build plugin in Xcode if prompted. Install dmgbuild in a local environment once.
 
 ```sh
 python3 -m venv .build/packaging
 .build/packaging/bin/pip install dmgbuild==2.0.0
-NOTARY_PROFILE=PigeonRelease Tools/package.sh /path/to/Pigeon.app
+xcodebuild -project Pigeon.xcodeproj -scheme Pigeon -configuration Release \
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath .build \
+  -disableAutomaticPackageResolution build
+Tools/package.sh
 ```
 
-Without a notary profile the script produces a preview for local checks. The script verifies code signing, builds the drag-to-install layout, checks the image, staples when configured, and signs and verifies both the archive and the feed. Do not edit a signed asset. Regenerate the complete set if anything changes.
+With Apple Development signing, macOS may block the first launch. Sparkle verifies update integrity independently of Apple notarization. For a notarized build, export the app with Developer ID Application and run `NOTARY_PROFILE=PigeonRelease Tools/package.sh /path/to/Pigeon.app` with the corresponding local notarytool profile.
 
-6. Inspect the mounted image, verify Gatekeeper acceptance of the downloaded app, and test upgrading a previous build on a separate Mac. Confirm that settings and history survive. Check the appcast URLs, architecture, minimum OS and build number.
-7. Prepare a GitHub draft tagged `v<version>` targeting the reviewed commit. Attach the DMG, `appcast.xml` and `SHA256SUMS` from `build/v<version>`. Keep internal previews in draft. Publish the approved stable version as **Latest**.
-8. Check [the stable feed](https://github.com/yiaany/Pigeon/releases/latest/download/appcast.xml) from a signed-out session. In the previous version choose **Check for Updates** and complete the upgrade. If a rollback is necessary, ship the corrected binary with a higher build number.
+Mount the DMG from `build/v<version>`. Check the Applications link and test launch, dictation and permissions on a second Mac when available. Keep all three generated files together.
 
-See [Sparkle publishing](https://sparkle-project.org/documentation/publishing/) and [update settings](https://sparkle-project.org/documentation/customization/).
+## Publish
+
+With GitHub CLI authenticated, OpenSSL 3 or newer on PATH and a clean checkout of the reviewed main commit, run **`Tools/publish.sh`**. This publishes publicly after verification. It creates a draft with the DMG, signed feed and checksums, then starts the **Publish Pigeon** workflow with the version tag. Follow it in [Actions](https://github.com/yiaany/Pigeon/actions/workflows/release.yml).
+
+The workflow checks the commit, version, architecture, identifiers, URLs, file sizes, checksums and both Ed25519 signatures. After the first release, it also compares the version and build number against the previous signed feed. A failed preflight leaves the draft unpublished. Fix the issue, update the draft target and assets as needed and run `gh workflow run release.yml --ref main -f tag=v<version>`. If the public download check fails after publication, check [the live feed](https://github.com/yiaany/Pigeon/releases/latest/download/appcast.xml) before taking action. Ship corrections as a new version with a higher build number.
+
+Test **Check for Updates** from an older installed build. Confirm relaunch, history and settings. Pigeon checks roughly hourly while running and prompts before installing.
+
+[Apple’s guidance](https://support.apple.com/en-us/102445) · [Sparkle publishing](https://sparkle-project.org/documentation/publishing/)
