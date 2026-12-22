@@ -9,15 +9,17 @@
   <br>
   <img src="docs/media/flight.svg" width="880" alt="A pixel pigeon sends a voice wave to a smiling Macintosh.">
   <br><br>
-  <a href="#get-started"><b>Get started</b></a>　·　<a href="#performance">Speed</a>　·　<a href="#wispr-flow">Pigeon vs. Wispr Flow</a>
+  <a href="https://github.com/yiaany/Pigeon/releases/latest"><b>Download for Mac ↓</b></a>　·　<a href="#get-started">Install</a>　·　<a href="#performance">Speed</a>　·　<a href="#wispr-flow">Pigeon vs. Wispr Flow</a>
   <br><br>
 </div>
 
 ## Get started
 
-Pigeon runs on **Apple silicon with macOS 15 or later**. You can [build the preview](CONTRIBUTING.md#build-on-a-mac) while we prepare the [first public release](https://github.com/yiaany/Pigeon/releases).
+[**Download Pigeon 0.1.0 ↓**](https://github.com/yiaany/Pigeon/releases/download/v0.1.0/Pigeon-0.1.0-arm64.dmg)　·　Apple silicon　·　macOS 15 or later
 
-Open Pigeon, choose **Download model** and allow Microphone and Accessibility access. Once the model is on your Mac, you can turn off Wi-Fi.
+Open the DMG and drag **Pigeon** into **Applications**. Launch it, choose **Download model** and allow Microphone and Accessibility access. Once the model is on your Mac, you can turn off Wi-Fi.
+
+This build uses an Apple Development signature and has no Apple notarization. If macOS blocks launch, see [Apple’s guide](https://support.apple.com/en-us/102445) or [build from source](CONTRIBUTING.md#build-on-a-mac).
 
 Switched windows too soon? Press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>V</kbd> to paste your last dictation again.
 
@@ -55,7 +57,7 @@ Pigeon processes speech on your Mac and discards the audio. Your transcripts, di
 
 Pigeon can read up to 240 characters before the cursor for context. It skips recognized secure fields. To insert text, it temporarily uses the clipboard and tries to restore its previous contents. Clipboard managers may keep a copy.
 
-The model downloads from Hugging Face. You can turn off GitHub update checks in Settings.
+The model downloads from Hugging Face. Pigeon checks GitHub for signed updates about once an hour while running and asks before installing. You can turn off these checks in Settings.
 
 </details>
 

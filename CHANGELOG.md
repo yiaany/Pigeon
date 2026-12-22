@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 · First Pigeon preview
+## 0.1.0 · First public release
 
 Hold a key to dictate into the app you’re using. Tap once to speak hands-free. After the first model download, speech recognition works offline on Apple silicon.
 
