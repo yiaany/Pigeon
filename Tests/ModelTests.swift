@@ -1,6 +1,6 @@
 import Testing
 import AVFoundation
-@testable import Wispr
+@testable import Pigeon
 
 @Test(arguments: ["voice", "ru", "mixed"]) func localSpeech(_ language: String) async throws {
     let fixture = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: ".build")

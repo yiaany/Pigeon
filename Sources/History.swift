@@ -59,7 +59,7 @@ struct Totals: FetchableRecord, Decodable {
         do { try queue.write(change); refresh() } catch { issue = error.localizedDescription }
     }
     func latestText() throws -> String? {
-        guard let queue else { throw WisprError.message("History is unavailable.") }
+        guard let queue else { throw PigeonError.message("History is unavailable.") }
         return try queue.read { db in
             try String.fetchOne(db, sql: "SELECT text FROM transcript ORDER BY date DESC, rowid DESC LIMIT 1")
         }

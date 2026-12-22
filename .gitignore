@@ -6,7 +6,9 @@ xcuserdata/
 *.safetensors
 *.mlmodelc/
 *.xcuserstate
-.impeccable/review/
+.impeccable/
+/PRODUCT.md
+/DESIGN.md
 *.p12
 *.p8
 *.key

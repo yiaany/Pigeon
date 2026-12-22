@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @MainActor @Test func delayedReaderGetsOnlyTheCurrentSession() async {
     let board = NSPasteboard.withUniqueName()

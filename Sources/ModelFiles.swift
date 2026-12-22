@@ -1,7 +1,7 @@
 import Foundation
 import CryptoKit
 
-enum WisprError: LocalizedError {
+enum PigeonError: LocalizedError {
     case message(String)
     var errorDescription: String? { if case let .message(text) = self { return text }; return nil }
 }
@@ -69,7 +69,7 @@ struct ModelFiles: Sendable {
                 let delegate = DownloadProgress { progress(Double(offset + min(asset.size, $0)) / total) }
                 let (url, response) = try await session.download(from: asset.source, delegate: delegate)
                 guard (response as? HTTPURLResponse)?.statusCode == 200, try verified(url, asset) else {
-                    throw WisprError.message("Couldn’t verify \(asset.name). Check your connection and try again.")
+                    throw PigeonError.message("Couldn’t verify \(asset.name). Check your connection and try again.")
                 }
                 if fm.fileExists(atPath: target.path) { try fm.removeItem(at: target) }
                 try fm.moveItem(at: url, to: target)

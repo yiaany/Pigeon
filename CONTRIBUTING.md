@@ -13,9 +13,9 @@ Remove real transcripts, clipboard contents, personal names, file paths and cred
 Use an Apple silicon Mac running macOS 15 or later, Xcode with Swift 6.2 or later, and the Metal Toolchain. Install the toolchain in Xcode’s Components settings if Metal compilation fails.
 
 1. Fork the repository and clone your fork.
-2. Open `Wispr.xcodeproj`. The shared scheme and module keep their original name. The product is `Pigeon.app`.
+2. Open `Pigeon.xcodeproj`.
 3. Choose your development team for both targets in Signing & Capabilities. Keep local signing changes out of your pull request.
-4. Select the **Wispr** scheme, choose **My Mac**, then run. Quit any other instance before testing global shortcuts.
+4. Select the **Pigeon** scheme, choose **My Mac**, then run. Quit any other instance before testing global shortcuts.
 
 The app shares its settings, dictionary and history with other builds using the same bundle identifier. Use a separate macOS account for destructive manual tests. Automated tests use disposable databases and a private pasteboard.
 
@@ -32,7 +32,7 @@ The app shares its settings, dictionary and history with other builds using the 
 Run **Product → Test**. For a command-line run with your local signing configuration, use
 
 ```sh
-xcodebuild -project Wispr.xcodeproj -scheme Wispr \
+xcodebuild -project Pigeon.xcodeproj -scheme Pigeon \
   -destination 'platform=macOS,arch=arm64' -derivedDataPath .build test
 ```
 
@@ -44,7 +44,7 @@ Speech tests return early when their fixtures are absent. Look for the three ori
 | --- | --- |
 | Shortcuts | Try hold, tap, repeat, Escape and focus loss. Type the individual keys of a chord. |
 | Paste | Use a disposable draft. Switch fields mid-delivery, try an empty history, delete the latest entry and check clipboard restoration. |
-| Interface | Check both themes, Reduce Motion, the smallest window and a second display. Inspect the generated fixtures in `.impeccable/review`. |
+| Interface | Check both themes, Reduce Motion, the smallest window and a second display. Inspect the generated fixtures in `.build/review`. |
 | Recognition | Compare the same clips and model revision. Report hardware, sample count and timing boundaries with [measurement notes](docs/BENCHMARKS.md). |
 
 ## Send a pull request

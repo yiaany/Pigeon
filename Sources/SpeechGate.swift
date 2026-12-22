@@ -33,7 +33,7 @@ final class SpeechGate {
         guard let h = output.featureValue(for: "new_hidden_state")?.multiArrayValue,
               let c = output.featureValue(for: "new_cell_state")?.multiArrayValue,
               let score = output.featureValue(for: "vad_output")?.multiArrayValue else {
-            throw WisprError.message("Speech detection failed.")
+            throw PigeonError.message("Speech detection failed.")
         }
         hidden = h; cell = c; frames += 1
         if score[0].floatValue > 0.35 { speech += 1; quiet = 0 } else { quiet += 1 }

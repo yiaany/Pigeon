@@ -10,7 +10,7 @@ import AVFoundation
         let mic = engine.inputNode
         let format = mic.outputFormat(forBus: 0)
         guard format.channelCount > 0, format.sampleRate > 0, format.commonFormat == .pcmFormatFloat32,
-              !format.isInterleaved else { throw WisprError.message("Choose an available microphone in System Settings.") }
+              !format.isInterleaved else { throw PigeonError.message("Choose an available microphone in System Settings.") }
         let (stream, sink) = AsyncStream<[Float]>.makeStream()
         end = sink
         mic.installTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate * 0.032), format: nil,
@@ -85,7 +85,7 @@ private final class Resampler {
         guard let input = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1),
               let output = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1),
               let converter = AVAudioConverter(from: input, to: output) else {
-            throw WisprError.message("Unsupported microphone format.")
+            throw PigeonError.message("Unsupported microphone format.")
         }
         self.converter = converter
         converter.primeMethod = .none
@@ -95,7 +95,7 @@ private final class Resampler {
         let capacity = AVAudioFrameCount(ceil(Double(length) * 16000 / converter.inputFormat.sampleRate)) + 64
         guard let input = AVAudioPCMBuffer(pcmFormat: converter.inputFormat, frameCapacity: length),
               let output = AVAudioPCMBuffer(pcmFormat: converter.outputFormat, frameCapacity: capacity) else {
-            throw WisprError.message("Couldn’t allocate microphone buffers.")
+            throw PigeonError.message("Couldn’t allocate microphone buffers.")
         }
         input.frameLength = length
         input.floatChannelData![0].update(from: samples, count: samples.count)
@@ -103,7 +103,7 @@ private final class Resampler {
         var error: NSError?
         let result = converter.convert(to: output, error: &error) { _, status in provider.next(status) }
         if let error { throw error }
-        guard result != .error else { throw WisprError.message("Microphone conversion failed.") }
+        guard result != .error else { throw PigeonError.message("Microphone conversion failed.") }
         return Array(UnsafeBufferPointer(start: output.floatChannelData![0], count: Int(output.frameLength)))
     }
 

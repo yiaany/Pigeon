@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @Test func doubleTapKeepsTheOriginalRecording() {
     var t = Trigger()

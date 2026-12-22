@@ -5,7 +5,7 @@ import OSLog
 
 actor SpeechEngine {
     private var model: Qwen3ASRModel?
-    private let log = Logger(subsystem: "dev.yiaany.Wispr", category: "inference")
+    private let log = Logger(subsystem: "dev.yiaany.Pigeon", category: "inference")
 
     func prepare(_ files: ModelFiles) async throws {
         guard model == nil else { return }
@@ -16,7 +16,7 @@ actor SpeechEngine {
         Memory.cacheLimit = 32 * 1024 * 1024
         let loaded = try await Qwen3ASRModel.fromModelDirectory(files.root)
         guard loaded.eosTokenIds.contains(99564), loaded.eosTokenIds.contains(99562) else {
-            throw WisprError.message("The installed tokenizer doesn’t match Rumble 2 Flash.")
+            throw PigeonError.message("The installed tokenizer doesn’t match Rumble 2 Flash.")
         }
         _ = loaded.generate(audio: MLXArray.zeros([16000]), maxTokens: 2, context: DictationStyle().tokens)
         model = loaded
@@ -24,7 +24,7 @@ actor SpeechEngine {
 
     func decode(_ audio: [Float], prompt: String) throws -> String {
         try Task.checkCancellation()
-        guard let model else { throw WisprError.message("The speech model is not ready.") }
+        guard let model else { throw PigeonError.message("The speech model is not ready.") }
         let started = ContinuousClock.now
         let result = model.generate(audio: MLXArray(audio), maxTokens: max(64, audio.count / 1000),
                                     temperature: 0, context: prompt, language: nil)

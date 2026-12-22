@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @Test func positionsUseTheVisibleAreaOfEachDisplay() {
     let screens = [CGRect(x: -1600, y: 72, width: 1520, height: 855), CGRect(x: 42, y: -1070, width: 1800, height: 990)]

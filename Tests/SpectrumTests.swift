@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @Test func frequencyBandsFollowPitch() {
     let meter = Spectrum()

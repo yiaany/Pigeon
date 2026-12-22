@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @Test @MainActor func historySearchAndDeletion() async throws {
     let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)

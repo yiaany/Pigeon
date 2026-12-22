@@ -7,29 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		31DECDF557A2BCD1FE259E6E /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 9887931BBF4B7115B976AEF1 /* GRDB */; };
-		E775ADF10EDBF4C9ECD9547E /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 13E14E676CB3D51BAF6A083A /* Sparkle */; };
-		E8A913C54877D641B5130B5D /* MLXAudioSTT in Frameworks */ = {isa = PBXBuildFile; productRef = 17D0AF66E0D73BFE0A150E80 /* MLXAudioSTT */; };
-		FCE972E96C27C736F6B01B0A /* MLX in Frameworks */ = {isa = PBXBuildFile; productRef = 959CCE12D8C1E65AEFC07031 /* MLX */; };
+		01D22DD2D61FE7444E0ACC2F /* MLXAudioSTT in Frameworks */ = {isa = PBXBuildFile; productRef = E490501FF69D2C5DB51877A0 /* MLXAudioSTT */; };
+		34D176A13233F8DAECE394EB /* MLX in Frameworks */ = {isa = PBXBuildFile; productRef = 1805D3D001E8A9AF81B1371D /* MLX */; };
+		4DF4C256F3127D92AB2D826C /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 9D541861DBB7CBB9A85CD467 /* GRDB */; };
+		83ADF4343452BECD37C004F3 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6C385FB02F6C425B6591B770 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		E33AF9E603BAFE9487DAD518 /* PBXContainerItemProxy */ = {
+		A206B044BECE612B181B39C1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = E5C2EE7E4292F4A9C22A90BE /* Project object */;
+			containerPortal = FB33E146A411BE1FA94BE97B /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 8947615248A26DD964DAB9D4;
-			remoteInfo = Wispr;
+			remoteGlobalIDString = 1090817D0F8FA22E0957DD87;
+			remoteInfo = Pigeon;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		C916F7817E58C1F947738625 /* WisprTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WisprTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		D280D6A48636C8ABFE26C9A4 /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3372496F28E40E0542291FD1 /* PigeonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PigeonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A04A113353711EA6C8B406FA /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		6464A6CA7D0CE7B1F8B6930C /* Sources */ = {
+		39A8858249456B29A56E9D2B /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			explicitFileTypes = {
 			};
@@ -38,7 +38,7 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		69CBB8E62AE4295C0F8A8094 /* Tests */ = {
+		5FBB93E0F7BD6BF4180E2A5D /* Tests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			explicitFileTypes = {
 			};
@@ -50,143 +50,143 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		71A457ED3FEB44773386729B /* Frameworks */ = {
+		7BCAF7B5232ABAF9D2427A58 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E8A913C54877D641B5130B5D /* MLXAudioSTT in Frameworks */,
-				FCE972E96C27C736F6B01B0A /* MLX in Frameworks */,
-				31DECDF557A2BCD1FE259E6E /* GRDB in Frameworks */,
-				E775ADF10EDBF4C9ECD9547E /* Sparkle in Frameworks */,
+				01D22DD2D61FE7444E0ACC2F /* MLXAudioSTT in Frameworks */,
+				34D176A13233F8DAECE394EB /* MLX in Frameworks */,
+				4DF4C256F3127D92AB2D826C /* GRDB in Frameworks */,
+				83ADF4343452BECD37C004F3 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		7A47802D34A8C110981C8CFD /* Products */ = {
+		6FEE205A4331BE51CE46A416 = {
 			isa = PBXGroup;
 			children = (
-				D280D6A48636C8ABFE26C9A4 /* Pigeon.app */,
-				C916F7817E58C1F947738625 /* WisprTests.xctest */,
+				39A8858249456B29A56E9D2B /* Sources */,
+				5FBB93E0F7BD6BF4180E2A5D /* Tests */,
+				BD2D1E1FFBAFD7976913F47B /* Products */,
 			);
-			name = Products;
 			sourceTree = "<group>";
 		};
-		FBDD115B1BAB8E52F7A29D18 = {
+		BD2D1E1FFBAFD7976913F47B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6464A6CA7D0CE7B1F8B6930C /* Sources */,
-				69CBB8E62AE4295C0F8A8094 /* Tests */,
-				7A47802D34A8C110981C8CFD /* Products */,
+				A04A113353711EA6C8B406FA /* Pigeon.app */,
+				3372496F28E40E0542291FD1 /* PigeonTests.xctest */,
 			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8947615248A26DD964DAB9D4 /* Wispr */ = {
+		1090817D0F8FA22E0957DD87 /* Pigeon */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BD7A41837E284CA00BCABE79 /* Build configuration list for PBXNativeTarget "Wispr" */;
+			buildConfigurationList = B2978B38821FE6DCEEDEA6CF /* Build configuration list for PBXNativeTarget "Pigeon" */;
 			buildPhases = (
-				3D849F7C252C1C80928FB985 /* Sources */,
-				1E7F2163967306298CA8F9CB /* Resources */,
-				71A457ED3FEB44773386729B /* Frameworks */,
+				8C2464E6BF44E2919500E2D9 /* Sources */,
+				D07BE27241F81E49AF1BBC6A /* Resources */,
+				7BCAF7B5232ABAF9D2427A58 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				6464A6CA7D0CE7B1F8B6930C /* Sources */,
+				39A8858249456B29A56E9D2B /* Sources */,
 			);
-			name = Wispr;
+			name = Pigeon;
 			packageProductDependencies = (
-				17D0AF66E0D73BFE0A150E80 /* MLXAudioSTT */,
-				959CCE12D8C1E65AEFC07031 /* MLX */,
-				9887931BBF4B7115B976AEF1 /* GRDB */,
-				13E14E676CB3D51BAF6A083A /* Sparkle */,
+				E490501FF69D2C5DB51877A0 /* MLXAudioSTT */,
+				1805D3D001E8A9AF81B1371D /* MLX */,
+				9D541861DBB7CBB9A85CD467 /* GRDB */,
+				6C385FB02F6C425B6591B770 /* Sparkle */,
 			);
-			productName = Wispr;
-			productReference = D280D6A48636C8ABFE26C9A4 /* Pigeon.app */;
+			productName = Pigeon;
+			productReference = A04A113353711EA6C8B406FA /* Pigeon.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A306AB12180917225156DE7B /* WisprTests */ = {
+		FAB133ADC71997B56C2DB95A /* PigeonTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2FF83F7944CF5D6B398DE496 /* Build configuration list for PBXNativeTarget "WisprTests" */;
+			buildConfigurationList = D0E88C8C69F68853D8E4ADE8 /* Build configuration list for PBXNativeTarget "PigeonTests" */;
 			buildPhases = (
-				E9212F09BBB9E962D3079196 /* Sources */,
-				395566EAB5BD814F1A26A221 /* Resources */,
+				F981AC79ADBE99537979EEF4 /* Sources */,
+				EA7FF45A8292A4CF5F0CCA1B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				CD8D19B85B2CEDA7C16266C6 /* PBXTargetDependency */,
+				BAE169B5BA464427897F3A25 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				69CBB8E62AE4295C0F8A8094 /* Tests */,
+				5FBB93E0F7BD6BF4180E2A5D /* Tests */,
 			);
-			name = WisprTests;
+			name = PigeonTests;
 			packageProductDependencies = (
 			);
-			productName = WisprTests;
-			productReference = C916F7817E58C1F947738625 /* WisprTests.xctest */;
+			productName = PigeonTests;
+			productReference = 3372496F28E40E0542291FD1 /* PigeonTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		E5C2EE7E4292F4A9C22A90BE /* Project object */ = {
+		FB33E146A411BE1FA94BE97B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					8947615248A26DD964DAB9D4 = {
+					1090817D0F8FA22E0957DD87 = {
 						DevelopmentTeam = Q9276XCP9C;
 						ProvisioningStyle = Manual;
 					};
-					A306AB12180917225156DE7B = {
+					FAB133ADC71997B56C2DB95A = {
 						DevelopmentTeam = Q9276XCP9C;
 						ProvisioningStyle = Manual;
 					};
 				};
 			};
-			buildConfigurationList = 767D86F8FC38715FF83E8931 /* Build configuration list for PBXProject "Wispr" */;
+			buildConfigurationList = D3217C6B8CC9D80E4FC7151D /* Build configuration list for PBXProject "Pigeon" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = FBDD115B1BAB8E52F7A29D18;
+			mainGroup = 6FEE205A4331BE51CE46A416;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				D8E1AF268E4D7C35F1CAAFAF /* XCRemoteSwiftPackageReference "GRDB.swift" */,
-				5CCAFC9507D7A1F76215601C /* XCRemoteSwiftPackageReference "Sparkle" */,
-				9019FA4E83F65A2981FF5DED /* XCRemoteSwiftPackageReference "mlx-audio-swift" */,
-				832B1C807709BD8DF1B7BDA8 /* XCRemoteSwiftPackageReference "mlx-swift" */,
+				FD1C8F18FA9716B8F8DBECEB /* XCRemoteSwiftPackageReference "GRDB.swift" */,
+				FBA9DE50D098289B403CE66B /* XCRemoteSwiftPackageReference "Sparkle" */,
+				7EBFBE5AA931B0FF3BFB7F43 /* XCRemoteSwiftPackageReference "mlx-audio-swift" */,
+				EFAFDB5AF30555021649C6C4 /* XCRemoteSwiftPackageReference "mlx-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 7A47802D34A8C110981C8CFD /* Products */;
+			productRefGroup = BD2D1E1FFBAFD7976913F47B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8947615248A26DD964DAB9D4 /* Wispr */,
-				A306AB12180917225156DE7B /* WisprTests */,
+				1090817D0F8FA22E0957DD87 /* Pigeon */,
+				FAB133ADC71997B56C2DB95A /* PigeonTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		1E7F2163967306298CA8F9CB /* Resources */ = {
+		D07BE27241F81E49AF1BBC6A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		395566EAB5BD814F1A26A221 /* Resources */ = {
+		EA7FF45A8292A4CF5F0CCA1B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -196,14 +196,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		3D849F7C252C1C80928FB985 /* Sources */ = {
+		8C2464E6BF44E2919500E2D9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E9212F09BBB9E962D3079196 /* Sources */ = {
+		F981AC79ADBE99537979EEF4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -213,35 +213,19 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		CD8D19B85B2CEDA7C16266C6 /* PBXTargetDependency */ = {
+		BAE169B5BA464427897F3A25 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8947615248A26DD964DAB9D4 /* Wispr */;
-			targetProxy = E33AF9E603BAFE9487DAD518 /* PBXContainerItemProxy */;
+			target = 1090817D0F8FA22E0957DD87 /* Pigeon */;
+			targetProxy = A206B044BECE612B181B39C1 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		0B1191076B900DC66B0B2C08 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				COMBINE_HIDPI_IMAGES = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.WisprTests;
-				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
-			};
-			name = Release;
-		};
-		36A56BC54ED3C55794F5F98B /* Debug */ = {
+		0930F133ADCD1D551E214AEA /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Wispr.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Pigeon.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -252,13 +236,29 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.Wispr;
-				PRODUCT_MODULE_NAME = Wispr;
+				PRODUCT_MODULE_NAME = Pigeon;
 				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
 			};
-			name = Debug;
+			name = Release;
 		};
-		A27D5149055F37C9B4928ED6 /* Release */ = {
+		23F9BFA3D6C31C5F56AE81EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.PigeonTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
+			};
+			name = Release;
+		};
+		2836ECCBDB118FD876C86561 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -295,7 +295,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q9276XCP9C;
@@ -322,23 +322,28 @@
 			};
 			name = Release;
 		};
-		E3B2AA9149FCC90C87BD6E5D /* Debug */ = {
+		C7463AB6E1417E00A8B19137 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Pigeon.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pigeon uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.WisprTests;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.Wispr;
+				PRODUCT_MODULE_NAME = Pigeon;
+				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
 			};
 			name = Debug;
 		};
-		F2564FC33AF8F3E0EAE2F75A /* Debug */ = {
+		CB7FF6BD43EA25DE8A9A794D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -375,7 +380,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q9276XCP9C;
@@ -409,53 +414,48 @@
 			};
 			name = Debug;
 		};
-		F60F8922A6158B52B320383C /* Release */ = {
+		F664F4C12DA5A2E7ED111C4D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Wispr.entitlements;
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pigeon uses your microphone to transcribe speech on this Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.Wispr;
-				PRODUCT_MODULE_NAME = Wispr;
-				PRODUCT_NAME = Pigeon;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.yiaany.PigeonTests;
 				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pigeon.app/Contents/MacOS/Pigeon";
 			};
-			name = Release;
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2FF83F7944CF5D6B398DE496 /* Build configuration list for PBXNativeTarget "WisprTests" */ = {
+		B2978B38821FE6DCEEDEA6CF /* Build configuration list for PBXNativeTarget "Pigeon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E3B2AA9149FCC90C87BD6E5D /* Debug */,
-				0B1191076B900DC66B0B2C08 /* Release */,
+				C7463AB6E1417E00A8B19137 /* Debug */,
+				0930F133ADCD1D551E214AEA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		767D86F8FC38715FF83E8931 /* Build configuration list for PBXProject "Wispr" */ = {
+		D0E88C8C69F68853D8E4ADE8 /* Build configuration list for PBXNativeTarget "PigeonTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F2564FC33AF8F3E0EAE2F75A /* Debug */,
-				A27D5149055F37C9B4928ED6 /* Release */,
+				F664F4C12DA5A2E7ED111C4D /* Debug */,
+				23F9BFA3D6C31C5F56AE81EE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		BD7A41837E284CA00BCABE79 /* Build configuration list for PBXNativeTarget "Wispr" */ = {
+		D3217C6B8CC9D80E4FC7151D /* Build configuration list for PBXProject "Pigeon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				36A56BC54ED3C55794F5F98B /* Debug */,
-				F60F8922A6158B52B320383C /* Release */,
+				CB7FF6BD43EA25DE8A9A794D /* Debug */,
+				2836ECCBDB118FD876C86561 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -463,23 +463,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		5CCAFC9507D7A1F76215601C /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.11.0;
-			};
-		};
-		832B1C807709BD8DF1B7BDA8 /* XCRemoteSwiftPackageReference "mlx-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ml-explore/mlx-swift.git";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.31.6;
-			};
-		};
-		9019FA4E83F65A2981FF5DED /* XCRemoteSwiftPackageReference "mlx-audio-swift" */ = {
+		7EBFBE5AA931B0FF3BFB7F43 /* XCRemoteSwiftPackageReference "mlx-audio-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/TypeWhisper/mlx-audio-swift.git";
 			requirement = {
@@ -487,7 +471,23 @@
 				revision = 4cd7b792e9d0ab6d8af30119b4de16b303f67334;
 			};
 		};
-		D8E1AF268E4D7C35F1CAAFAF /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
+		EFAFDB5AF30555021649C6C4 /* XCRemoteSwiftPackageReference "mlx-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.31.6;
+			};
+		};
+		FBA9DE50D098289B403CE66B /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.0;
+			};
+		};
+		FD1C8F18FA9716B8F8DBECEB /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/groue/GRDB.swift.git";
 			requirement = {
@@ -498,27 +498,27 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		13E14E676CB3D51BAF6A083A /* Sparkle */ = {
+		1805D3D001E8A9AF81B1371D /* MLX */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 5CCAFC9507D7A1F76215601C /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
-		};
-		17D0AF66E0D73BFE0A150E80 /* MLXAudioSTT */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9019FA4E83F65A2981FF5DED /* XCRemoteSwiftPackageReference "mlx-audio-swift" */;
-			productName = MLXAudioSTT;
-		};
-		959CCE12D8C1E65AEFC07031 /* MLX */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 832B1C807709BD8DF1B7BDA8 /* XCRemoteSwiftPackageReference "mlx-swift" */;
+			package = EFAFDB5AF30555021649C6C4 /* XCRemoteSwiftPackageReference "mlx-swift" */;
 			productName = MLX;
 		};
-		9887931BBF4B7115B976AEF1 /* GRDB */ = {
+		6C385FB02F6C425B6591B770 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = D8E1AF268E4D7C35F1CAAFAF /* XCRemoteSwiftPackageReference "GRDB.swift" */;
+			package = FBA9DE50D098289B403CE66B /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		9D541861DBB7CBB9A85CD467 /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FD1C8F18FA9716B8F8DBECEB /* XCRemoteSwiftPackageReference "GRDB.swift" */;
 			productName = GRDB;
+		};
+		E490501FF69D2C5DB51877A0 /* MLXAudioSTT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7EBFBE5AA931B0FF3BFB7F43 /* XCRemoteSwiftPackageReference "mlx-audio-swift" */;
+			productName = MLXAudioSTT;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = E5C2EE7E4292F4A9C22A90BE /* Project object */;
+	rootObject = FB33E146A411BE1FA94BE97B /* Project object */;
 }

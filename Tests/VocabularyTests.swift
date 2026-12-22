@@ -1,5 +1,5 @@
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 @Test func mixedScriptCorrectionsAreLiteral() {
     let words = Vocabulary(terms: [.init(spelling: "SwiftUI", heard: "свифт юай"), .init(spelling: "C++", heard: "си плюс плюс"), .init(spelling: "Lang", heard: "SwiftUI")])

@@ -1,11 +1,11 @@
 import SwiftUI
 import Testing
-@testable import Wispr
+@testable import Pigeon
 
 /// Local rendering fixtures. All data lives in a disposable database.
 @MainActor @Test func renderDesktop() async throws {
     let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-    let output = root.appending(path: ".impeccable/review")
+    let output = root.appending(path: ".build/review")
     try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
     let temp = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: temp) }

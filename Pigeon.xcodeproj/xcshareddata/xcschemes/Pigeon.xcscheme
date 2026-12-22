@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8947615248A26DD964DAB9D4"
+               BlueprintIdentifier = "1090817D0F8FA22E0957DD87"
                BuildableName = "Pigeon.app"
-               BlueprintName = "Wispr"
-               ReferencedContainer = "container:Wispr.xcodeproj">
+               BlueprintName = "Pigeon"
+               ReferencedContainer = "container:Pigeon.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,10 +33,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8947615248A26DD964DAB9D4"
+            BlueprintIdentifier = "1090817D0F8FA22E0957DD87"
             BuildableName = "Pigeon.app"
-            BlueprintName = "Wispr"
-            ReferencedContainer = "container:Wispr.xcodeproj">
+            BlueprintName = "Pigeon"
+            ReferencedContainer = "container:Pigeon.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -45,10 +45,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A306AB12180917225156DE7B"
-               BuildableName = "WisprTests.xctest"
-               BlueprintName = "WisprTests"
-               ReferencedContainer = "container:Wispr.xcodeproj">
+               BlueprintIdentifier = "FAB133ADC71997B56C2DB95A"
+               BuildableName = "PigeonTests.xctest"
+               BlueprintName = "PigeonTests"
+               ReferencedContainer = "container:Pigeon.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -69,10 +69,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8947615248A26DD964DAB9D4"
+            BlueprintIdentifier = "1090817D0F8FA22E0957DD87"
             BuildableName = "Pigeon.app"
-            BlueprintName = "Wispr"
-            ReferencedContainer = "container:Wispr.xcodeproj">
+            BlueprintName = "Pigeon"
+            ReferencedContainer = "container:Pigeon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -86,10 +86,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8947615248A26DD964DAB9D4"
+            BlueprintIdentifier = "1090817D0F8FA22E0957DD87"
             BuildableName = "Pigeon.app"
-            BlueprintName = "Wispr"
-            ReferencedContainer = "container:Wispr.xcodeproj">
+            BlueprintName = "Pigeon"
+            ReferencedContainer = "container:Pigeon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
