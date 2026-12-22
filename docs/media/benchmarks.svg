@@ -1,60 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" width="880" height="432" font-family="system-ui, sans-serif">
-<title>Time to save a transcript, in milliseconds</title>
-<rect x="0" y="0" width="880" height="432" rx="24" fill="#1b1a1e"/>
-<text x="34" y="47" fill="#faf7ef" font-size="26" font-weight="650" text-anchor="start">From key release to History</text>
-<text x="34" y="76" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="start">MacBook Air M5   /   16 GB   /   20 runs per language</text>
-<rect x="579" y="38" width="28" height="8" rx="4" fill="#d5bdfb"/>
-<text x="617" y="47" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">Median</text>
-<circle cx="706" cy="42" r="5" fill="#ffb45f"/>
-<text x="719" y="47" fill="#faf7ef" font-size="15" font-weight="500" text-anchor="start">95th percentile</text>
-<text x="149" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">0</text>
-<rect x="149" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
-<text x="249" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">50</text>
-<rect x="249" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
-<text x="349" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">100</text>
-<rect x="349" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
-<text x="449" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">150</text>
-<rect x="449" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
-<text x="549" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="middle">200</text>
-<rect x="549" y="132" width="1" height="223" rx="0" fill="#3a383e"/>
-<text x="657" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">Median</text>
-<text x="746" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">P95</text>
-<text x="845" y="119" fill="#c3bec8" font-size="14" font-weight="500" text-anchor="end">Matches</text>
-<text x="34" y="156" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">English</text>
-<rect x="149" y="149" width="400" height="2" rx="0" fill="#3a383e"/>
-<rect x="149" y="144" width="254" height="12" rx="6" fill="#d5bdfb"/>
-<circle cx="493" cy="150" r="6" fill="#ffb45f"/>
-<text x="657" y="156" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">127 ms</text>
-<text x="746" y="156" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">172 ms</text>
-<text x="845" y="156" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">20 / 20</text>
-<text x="34" y="203" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">French</text>
-<rect x="149" y="196" width="400" height="2" rx="0" fill="#3a383e"/>
-<rect x="149" y="191" width="309" height="12" rx="6" fill="#d5bdfb"/>
-<circle cx="471" cy="197" r="6" fill="#ffb45f"/>
-<text x="657" y="203" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">154 ms</text>
-<text x="746" y="203" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">161 ms</text>
-<text x="845" y="203" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
-<text x="34" y="250" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">Spanish</text>
-<rect x="149" y="243" width="400" height="2" rx="0" fill="#3a383e"/>
-<rect x="149" y="238" width="288" height="12" rx="6" fill="#d5bdfb"/>
-<circle cx="540" cy="244" r="6" fill="#ffb45f"/>
-<text x="657" y="250" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">144 ms</text>
-<text x="746" y="250" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">195 ms</text>
-<text x="845" y="250" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
-<text x="34" y="297" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">German</text>
-<rect x="149" y="290" width="400" height="2" rx="0" fill="#3a383e"/>
-<rect x="149" y="285" width="292" height="12" rx="6" fill="#d5bdfb"/>
-<circle cx="512" cy="291" r="6" fill="#ffb45f"/>
-<text x="657" y="297" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">146 ms</text>
-<text x="746" y="297" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">181 ms</text>
-<text x="845" y="297" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">20 / 20</text>
-<text x="34" y="344" fill="#faf7ef" font-size="17" font-weight="500" text-anchor="start">Russian</text>
-<rect x="149" y="337" width="400" height="2" rx="0" fill="#3a383e"/>
-<rect x="149" y="332" width="311" height="12" rx="6" fill="#d5bdfb"/>
-<circle cx="511" cy="338" r="6" fill="#ffb45f"/>
-<text x="657" y="344" fill="#d5bdfb" font-size="16" font-weight="600" text-anchor="end">156 ms</text>
-<text x="746" y="344" fill="#ffb45f" font-size="16" font-weight="600" text-anchor="end">181 ms</text>
-<text x="845" y="344" fill="#faf7ef" font-size="16" font-weight="500" text-anchor="end">15 / 20</text>
-<rect x="34" y="374" width="812" height="1" rx="0" fill="#3a383e"/>
-<text x="34" y="406" fill="#c3bec8" font-size="15" font-weight="500" text-anchor="start">Four short clips per language, each played five times. Matches ignore case and punctuation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" viewBox="0 0 880 288" font-family="Helvetica Neue,Arial,sans-serif">
+<title>Median time from release to History</title>
+<defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="white" d="M0 0h2v2H0zM2 2h2v2H2z"/></pattern></defs>
+<path fill="black" stroke="white" stroke-width="2" d="M21 1H859V11H869V21H879V267H869V277H859V287H21V277H11V267H1V21H11V11H21Z"/>
+<text x="40" y="56" fill="white" font-size="21" font-weight="600" text-anchor="start">Time to save a note</text>
+<path fill="white" d="M56 88h11v11h-11zM67 88h11v11h-11zM45 99h11v11h-11zM56 99h11v11h-11zM67 99h11v11h-11zM34 110h11v11h-11zM56 110h11v11h-11zM67 110h11v11h-11zM56 121h11v11h-11zM67 121h11v11h-11zM56 132h11v11h-11zM67 132h11v11h-11zM56 143h11v11h-11zM67 143h11v11h-11zM34 154h11v11h-11zM45 154h11v11h-11zM56 154h11v11h-11zM67 154h11v11h-11zM78 154h11v11h-11zM133 88h11v11h-11zM122 99h11v11h-11zM133 99h11v11h-11zM111 110h11v11h-11zM133 110h11v11h-11zM100 121h11v11h-11zM111 121h11v11h-11zM133 121h11v11h-11zM100 132h11v11h-11zM111 132h11v11h-11zM122 132h11v11h-11zM133 132h11v11h-11zM144 132h11v11h-11zM133 143h11v11h-11zM133 154h11v11h-11zM177 88h11v11h-11zM188 88h11v11h-11zM199 88h11v11h-11zM166 99h11v11h-11zM177 99h11v11h-11zM199 99h11v11h-11zM210 99h11v11h-11zM166 110h11v11h-11zM177 110h11v11h-11zM199 110h11v11h-11zM210 110h11v11h-11zM177 121h11v11h-11zM188 121h11v11h-11zM199 121h11v11h-11zM210 121h11v11h-11zM199 132h11v11h-11zM210 132h11v11h-11zM199 143h11v11h-11zM210 143h11v11h-11zM177 154h11v11h-11zM188 154h11v11h-11zM199 154h11v11h-11z"/>
+<text x="233" y="165" fill="white" font-size="34" font-weight="600" text-anchor="start">ms</text>
+<text x="40" y="216" fill="white" font-size="18" font-weight="500" text-anchor="start">Median of 110 runs</text>
+<text x="40" y="244" fill="#ccc" font-size="17" font-weight="500" text-anchor="start">MacBook Air M5 · 16 GB</text>
+<path fill="url(#dots)" d="M314 32h4v224h-4z"/>
+<text x="352" y="59" fill="white" font-size="20" font-weight="500" text-anchor="start">English</text>
+<path fill="url(#dots)" d="M453 43h254v18H453z"/>
+<rect x="699" y="43" width="8" height="18" fill="#4876ff"/>
+<text x="848" y="59" fill="white" font-size="19" font-weight="600" text-anchor="end">127 ms</text>
+<text x="352" y="105" fill="white" font-size="20" font-weight="500" text-anchor="start">French</text>
+<path fill="url(#dots)" d="M453 89h308v18H453z"/>
+<rect x="753" y="89" width="8" height="18" fill="#4876ff"/>
+<text x="848" y="105" fill="white" font-size="19" font-weight="600" text-anchor="end">154 ms</text>
+<text x="352" y="151" fill="white" font-size="20" font-weight="500" text-anchor="start">Spanish</text>
+<path fill="url(#dots)" d="M453 135h288v18H453z"/>
+<rect x="733" y="135" width="8" height="18" fill="#4876ff"/>
+<text x="848" y="151" fill="white" font-size="19" font-weight="600" text-anchor="end">144 ms</text>
+<text x="352" y="197" fill="white" font-size="20" font-weight="500" text-anchor="start">German</text>
+<path fill="url(#dots)" d="M453 181h292v18H453z"/>
+<rect x="737" y="181" width="8" height="18" fill="#4876ff"/>
+<text x="848" y="197" fill="white" font-size="19" font-weight="600" text-anchor="end">146 ms</text>
+<text x="352" y="243" fill="white" font-size="20" font-weight="500" text-anchor="start">Russian</text>
+<path fill="url(#dots)" d="M453 227h312v18H453z"/>
+<rect x="757" y="227" width="8" height="18" fill="#4876ff"/>
+<text x="848" y="243" fill="white" font-size="19" font-weight="600" text-anchor="end">156 ms</text>
 </svg>

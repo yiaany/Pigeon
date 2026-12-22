@@ -1,117 +1,109 @@
-"""Regenerate the two README charts with Python 3 from the repository root."""
+"""Rebuild the two GitHub charts from the recorded benchmark counts."""
 import csv
-import math
 from pathlib import Path
 from statistics import median
 
 docs = Path(__file__).resolve().parents[1] / "docs"
-with (docs / "data/multilingual.csv").open(encoding="utf-8") as stream:
-    rows = list(csv.DictReader(stream))
+blue = "#204cff"
+# Dot-matrix numerals keep the large results identical on every platform.
+digits = {
+    "0": "01110 11011 11011 11011 11011 11011 01110",
+    "1": "00110 01110 10110 00110 00110 00110 11111",
+    "2": "01110 11011 00011 00110 01100 11000 11111",
+    "3": "11110 00011 00011 01110 00011 00011 11110",
+    "4": "00010 00110 01010 11010 11111 00010 00010",
+    "5": "11111 11000 11000 11110 00011 11011 01110",
+    "6": "01110 11000 11000 11110 11011 11011 01110",
+    "7": "11111 00011 00011 00110 01100 01100 01100",
+    "8": "01110 11011 11011 01110 11011 11011 01110",
+    "9": "01110 11011 11011 01111 00011 00011 01110",
+    ".": "00 00 00 00 00 00 11",
+}
 
-ink, paper, muted = "#1b1a1e", "#faf7ef", "#c3bec8"
-purple, orange, grid = "#d5bdfb", "#ffb45f", "#3a383e"
-languages = {"en": "English", "fr": "French", "es": "Spanish", "de": "German", "ru": "Russian"}
+
+def number(x, y, value, size, color):
+    parts = []
+    for c in value:
+        rows = digits[c].split()
+        for j, row in enumerate(rows):
+            for i, bit in enumerate(row):
+                if bit == "1":
+                    parts.append(f"M{x+i*size} {y+j*size}h{size}v{size}h-{size}z")
+        x += (len(rows[0]) + 1) * size
+    return f'<path fill="{color}" d="{"".join(parts)}"/>'
 
 
-def times(group):
-    return sorted(float(row["release_to_history_ms"]) for row in group)
-
-
-def p95(values):
-    return values[math.ceil(len(values) * .95) - 1]
-
-
-def text(x, y, label, size=16, color=paper, weight=500, anchor="start"):
+def text(x, y, label, size, color, weight=500, anchor="start"):
     return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{label}</text>')
 
 
-def rect(x, y, w, h, color, radius=0):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}"/>'
-
-
-def dot(x, y, radius, color):
-    return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>'
-
-
-def chart(name, title, height, elements):
+def chart(name, title, parts, bg, fg):
     content = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {height}" '
-        f'width="880" height="{height}" font-family="system-ui, sans-serif">',
-        f'<title>{title}</title>', rect(0, 0, 880, height, ink, 24),
-        *elements, "</svg>", ""
+        '<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" '
+        'viewBox="0 0 880 288" font-family="Helvetica Neue,Arial,sans-serif">',
+        f'<title>{title}</title>',
+        '<defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">'
+        f'<path fill="{fg}" d="M0 0h2v2H0zM2 2h2v2H2z"/></pattern></defs>',
+        f'<path fill="{bg}" stroke="{fg}" stroke-width="2" d="M21 1H859V11H869V21H879V267'
+        'H869V277H859V287H21V277H11V267H1V21H11V11H21Z"/>',
+        *parts, "</svg>", ""
     ]
     (docs / "media" / (name + ".svg")).write_text("\n".join(content), encoding="utf-8")
 
 
-def language_chart():
-    parts = [
-        text(34, 47, "From key release to History", 26, paper, 650),
-        text(34, 76, "MacBook Air M5   /   16 GB   /   20 runs per language", 15, muted),
-        rect(579, 38, 28, 8, purple, 4), text(617, 47, "Median", 15),
-        dot(706, 42, 5, orange), text(719, 47, "95th percentile", 15)
-    ]
-    for t in range(0, 201, 50):
-        x = 149 + 2 * t
-        parts += [text(x, 119, str(t), 14, muted, anchor="middle"), rect(x, 132, 1, 223, grid)]
-    for x, label in [(657, "Median"), (746, "P95"), (845, "Matches")]:
-        parts.append(text(x, 119, label, 14, muted, anchor="end"))
-    for i, (code, language) in enumerate(languages.items()):
-        group = [r for r in rows if r["clip"].startswith(code + "-") and r["clip"][-1].isdigit()]
-        values = times(group)
-        assert len(values) == 20 and p95(values) <= 200
-        hits = sum(int(r["normalized_match"]) for r in group)
-        y = 150 + 47 * i
-        mid, tail = median(values), p95(values)
-        parts += [
-            text(34, y+6, language, 17), rect(149, y-1, 400, 2, grid),
-            rect(149, y-6, round(mid*2), 12, purple, 6), dot(149+round(tail*2), y, 6, orange),
-            text(657, y+6, f"{mid:.0f} ms", 16, purple, 600, "end"),
-            text(746, y+6, f"{tail:.0f} ms", 16, orange, 600, "end"),
-            text(845, y+6, f"{hits} / 20", 16, anchor="end")
-        ]
-    parts += [rect(34, 374, 812, 1, grid),
-              text(34, 406, "Four short clips per language, each played five times. Matches ignore case and punctuation.", 15, muted)]
-    chart("benchmarks", "Time to save a transcript, in milliseconds", 432, parts)
-
-
-def comparison_chart():
-    values = times(rows)
+def timings():
+    with (docs / "data/multilingual.csv").open() as fp:
+        rows = list(csv.DictReader(fp))
+    values = {row["run"]: float(row["release_to_history_ms"]) for row in rows}
     assert len(values) == 110
     parts = [
-        rect(439, 32, 1, 276, grid),
-        text(32, 50, "Pigeon", 25, purple, 650),
-        text(32, 79, "Simulated release → saved transcript", 16, muted),
-        text(32, 143, f"{median(values):.0f} ms", 45, paper, 650),
-        text(220, 141, "observed median", 16, muted),
-        text(32, 177, f"110 local runs   /   P95 of {p95(values):.0f} ms", 16),
-        text(470, 50, "Wispr Flow", 25, orange, 650),
-        text(470, 79, "End of speech → visible text", 16, muted),
-        text(470, 143, "&lt;700 ms", 45, paper, 650),
-        text(712, 141, "latency budget", 16, muted),
-        text(470, 177, "54% fewer slow dictations on desktop", 16),
+        text(40, 56, "Time to save a note", 21, "white", 600),
+        number(34, 88, str(round(median(values.values()))), 11, "white"),
+        text(233, 165, "ms", 34, "white", 600),
+        text(40, 216, "Median of 110 runs", 18, "white"),
+        text(40, 244, "MacBook Air M5 · 16 GB", 17, "#ccc"),
+        '<path fill="url(#dots)" d="M314 32h4v224h-4z"/>'
     ]
-    # Histogram at left, one bin per 25 ms. Wispr's change is relative
-    # to its own pre-Canto baseline (https://wisprflow.ai/canto-1-results).
-    bins = [sum(t <= v < t + 25 for v in values) for t in range(0, 250, 25)]
-    bins.append(sum(v >= 250 for v in values))
-    for i, count in enumerate(bins):
-        h = round(66 * count / max(bins))
-        x = 32 + i * 33
-        parts.append(rect(x, 281-h, 29, h or 1, purple if count else grid, 3))
-        if count:
-            parts.append(text(x+14, 274-h, count, 14, purple, 600, "middle"))
-    for x, label in [(32, "0"), (164, "100"), (296, "200"), (398, "250+ ms")]:
-        anchor = "start" if x == 32 else "end" if x == 398 else "middle"
-        parts.append(text(x, 304, label, 14, muted, anchor=anchor))
-    for y, label, index in [(222, "Before", 100), (260, "Canto 1", 46)]:
-        parts += [text(470, y+5, label, 15), rect(545, y-7, round(2.5*index), 14, orange, 7),
-                  text(556+round(2.5*index), y+5, index, 15, orange, 600)]
-    parts += [text(470, 304, "Over 1 second   /   baseline indexed to 100", 15, muted),
-              rect(32, 328, 816, 1, grid),
-              text(440, 362, "Different endpoints. A direct speed comparison would require timing both apps through paste.", 15, muted, anchor="middle")]
-    chart("wispr-flow", "Pigeon measurements and Wispr Flow’s published goals and results", 389, parts)
+    languages = [("en", "English"), ("fr", "French"), ("es", "Spanish"), ("de", "German"), ("ru", "Russian")]
+    for i, (code, language) in enumerate(languages):
+        group = [values[r["run"]] for r in rows if r["clip"].startswith(code + "-") and r["clip"][-1].isdigit()]
+        assert len(group) == 20
+        y = 52 + i * 46
+        ms = round(median(group))
+        parts += [
+            text(352, y + 7, language, 20, "white"),
+            f'<path fill="url(#dots)" d="M453 {y-9}h{ms*2}v18H453z"/>',
+            f'<rect x="{453+ms*2-8}" y="{y-9}" width="8" height="18" fill="#4876ff"/>',
+            text(848, y + 7, f"{ms} ms", 19, "white", 600, "end")
+        ]
+    chart("benchmarks", "Median time from release to History", parts, "black", "white")
 
 
-language_chart()
-comparison_chart()
+def accuracy():
+    with (docs / "data/fleurs-en.csv").open() as fp:
+        rows = list(csv.DictReader(fp))
+    assert len(rows) == 647
+    words = sum(int(r["words"]) for r in rows)
+    errors = sum(int(r[k]) for r in rows for k in ("substitutions", "deletions", "insertions"))
+    # Published Canto launch result for FLEURS English, cited in docs/BENCHMARKS.md.
+    results = [("Pigeon", "Rumble 2 Flash", errors * 100 / words), ("Wispr Flow", "Canto", 3.6)]
+    parts = [
+        text(38, 48, "Word errors per 100 words", 24, "black", 700),
+        text(841, 47, "English · FLEURS", 18, "black", 500, "end"),
+        '<path fill="url(#dots)" d="M38 68H842V72H38zM438 92h4v166h-4z"/>'
+    ]
+    for i, (product, model, score) in enumerate(results):
+        x = 38 + i * 432
+        parts += [
+            text(x, 117, product, 23, "black", 700),
+            text(x+372, 116, model, 17, "#454545", 500, "end"),
+            number(x, 138, f"{score:.1f}", 10, "black"),
+        ]
+        for n in range(round(score * 10)):
+            parts.append(f'<rect x="{x+n*7}" y="232" width="5" height="24" fill="{blue if i else "black"}"/>')
+    chart("wispr-flow", "English word error rates on FLEURS. Lower is better.", parts, "white", "black")
+
+
+timings()
+accuracy()

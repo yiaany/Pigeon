@@ -2,7 +2,7 @@
 
 [Back to Pigeon](../README.md) · [110 language runs](data/multilingual.csv) · [200 memory observations](data/dictations.csv)
 
-Both studies used an Apple M5 MacBook Air with 16 GB of unified memory and the same Rumble 2 Flash 8-bit model. The language study measured time to a saved transcript. The memory study compared two builds under repeated use.
+The timing and memory studies used an Apple M5 MacBook Air with 16 GB of unified memory and the same Rumble 2 Flash 8-bit model. The language study measured time to a saved transcript. The memory study compared two builds under repeated use.
 
 ## Five languages and two switches
 
@@ -24,7 +24,7 @@ Both studies used an Apple M5 MacBook Air with 16 GB of unified memory and the s
 1. [Generate the audio](../Tools/Languages.zsh) with macOS voices and FFmpeg. The [four prompts](../Tools/Multilingual.tsv) cover a report, a train, a meeting and a window. For the mixed clips, join the English train sentence to the French or Spanish report request. This tests a switch at a sentence boundary with a change of speaker.
 2. Load the model once in an optimized test process with an offscreen window and temporary History. Disable global shortcuts and external insertion. Play 48 kHz mono samples at real-time speed in blocks of up to 1,536 frames (32 ms). Advance seven positions through the 22 clips each time, wrapping around at the end. Repeat the cycle five times.
 3. Start the timer at simulated key release, wait for delivery and the History refresh, then stop. Check that the saved count advanced and wait 100 ms before the next trial. Physical keyboard events, microphone capture and external paste fall outside the timer.
-4. Pool the individual observations for each row. P95 is the nearest-rank 95th percentile, which is the slowest run in a group of five. The overall median uses all 110 observations. Run `python3 Tools/BenchmarkCharts.py` to redraw both charts from the [recorded results](data/multilingual.csv).
+4. Pool the individual observations for each row. P95 is the nearest-rank 95th percentile, which is the slowest run in a group of five. The overall median uses all 110 observations. See the [individual runs](data/multilingual.csv).
 
 ### What the model heard
 
@@ -73,10 +73,31 @@ We timed new test processes from launch to model readiness. After one initial la
 
 Separate first attempts took 6.62 s and 0.62 s respectively. They ran under different cache conditions. Neither is a controlled cold-boot benchmark.
 
-## Comparing other dictation apps
+## English word errors
 
-![Pigeon latency histogram and Wispr Flow desktop changes](media/wispr-flow.svg)
+![English word errors per hundred words for Pigeon and Wispr Flow](media/wispr-flow.svg)
 
-[Wispr’s Canto 1 report](https://wisprflow.ai/canto-1-results) measures through visible text. Our timer ends before external paste. A matched comparison would need identical audio, the same Mac and destination, and a timer covering the final visible character in that destination. No Wispr Flow process ran as part of this test.
+| Model | English FLEURS word error rate | Source |
+| --- | ---: | --- |
+| Rumble 2 Flash, Pigeon’s 8-bit version | 5.05% | [Counts for 647 recordings](data/fleurs-en.csv) |
+| Canto, Wispr Flow | 3.6% | [Wispr launch evaluation](https://wisprflow.ai/canto) · [Results transcribed by BenchLM](https://benchlm.ai/models/wispr-canto) |
 
-The report gives a latency budget of under 700 ms and a 54% reduction in desktop dictations taking longer than one second. The chart indexes the earlier level to 100, so the new level is 46. Those values express a relative change. Wispr’s [Mac requirements](https://docs.wisprflow.ai/articles/1036674442-supported-devices-and-system-requirements) describe whole-system memory. We found no comparable published process footprint, idle CPU or startup measurement on this Mac.
+We used all 647 recordings in the [Google FLEURS US English test split](https://huggingface.co/datasets/google/fleurs/tree/main/data/en_us). Each recording contains somebody reading prepared text. We decoded each file once with [Pigeon’s speech engine](../Sources/SpeechEngine.swift), the [pinned 8-bit weights](https://huggingface.co/TypeWhisper/Rumble-2-Flash-8bit/tree/feb7feb016e58ec3f39f961dfb78e4837325a0d1), automatic language detection and an empty context prompt. The model received 16 kHz mono samples directly, without a microphone, speech gate, dictionary or text insertion.
+
+We counted 429 substitutions, 104 missing words and 202 extra words. Dividing those 735 edits by 14,557 reference words gives 5.0491%. The README rounds the original rate to one decimal place.
+
+Wispr reports an English FLEURS subset without contextual prompting. We could verify neither the exact recording list nor its normalization rules. These are separate evaluations on a shared public dataset. They tell us about English read speech. They cannot establish which app handles conversation, mixed languages or background noise better.
+
+### Check the score
+
+- Place the [test metadata](https://huggingface.co/datasets/google/fleurs/resolve/main/data/en_us/test.tsv) in `.build/fleurs/test.tsv`. Decode the corresponding [audio](https://huggingface.co/datasets/google/fleurs/resolve/main/data/en_us/audio/test.tar.gz) with `SpeechEngine.decode(audio, prompt: "")`. Save one filename, a tab and its transcript per line in `.build/fleurs/pred.tsv`.
+- With `whisper-normalizer==0.1.12` and `jiwer==3.1.0`, run `python3 Tools/ScoreFleurs.py`. The [scorer](../Tools/ScoreFleurs.py) uses the dataset’s normalized reference column, then applies the same English text normalizer to both sides. Parentheses are stripped while retaining the words inside because speakers read them aloud. Passing the raw punctuated references through the normalizer instead dropped those words and inflated the result to 6.91%.
+- Run `python3 Tools/BenchmarkCharts.py` to draw both charts from the checked-in counts. The per-clip file contains only identifiers and edit counts.
+
+### Why there’s no speed ranking
+
+[Wispr’s latency target](https://wisprflow.ai/canto-1-results) covers the time from the end of speech until words appear on screen. Our timing ends at History, before insertion into another app. A target and an observed median answer different questions.
+
+## Credits
+
+[Reson8](https://huggingface.co/Reson8) created [Rumble 2 Flash](https://huggingface.co/Reson8/Rumble-2-Flash). Pigeon uses [TypeWhisper’s 8-bit conversion](https://huggingface.co/TypeWhisper/Rumble-2-Flash-8bit) with [MLX](https://github.com/ml-explore/mlx-swift) and [MLX Audio](https://github.com/TypeWhisper/mlx-audio-swift). [Silero VAD](https://github.com/snakers4/silero-vad) detects speech through [FluidInference’s Core ML conversion](https://huggingface.co/FluidInference/silero-vad-coreml). See the [third-party notices](../Sources/ThirdPartyNotices.txt).

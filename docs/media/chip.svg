@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="129" height="32" viewBox="0 0 129 32">
-  <rect width="129" height="32" rx="9" fill="#ebe8df"/>
-  <g fill="none" stroke="#242320" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><rect x="14" y="10" width="12" height="12" rx="2"/><path d="M18 8v2m4-2v2m-4 12v2m4-2v2M12 14h2m-2 4h2m12-4h2m-2 4h2"/></g>
-  <text x="36" y="20.5" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#242320">Apple silicon</text>
-</svg>
